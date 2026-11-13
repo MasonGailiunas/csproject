@@ -19,6 +19,7 @@ projectile_scene = ExtResource("2_tmb7p")
 range_circle = NodePath("range circle area/range circle")
 range_area = NodePath("range circle area")
 shoot_timer = NodePath("ShootTimer")
+predicts_movement = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=298549858]
 scale = Vector2(2, 2)

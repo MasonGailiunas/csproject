@@ -5,8 +5,11 @@ extends Area2D
 @export var range_circle: Sprite2D
 @export var range_area: Area2D
 @export var shoot_timer: Timer
+@export var predicts_movement: bool = false
 
 var current_target: Node2D = null
+var last_target_position: Vector2 = Vector2.ZERO
+var estimated_target_velocity: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	range_circle.apply_scale(Vector2(2,2))
@@ -18,11 +21,19 @@ func set_preview_mode(is_preview: bool) -> void:
 	is_placed = !is_preview
 	if is_preview:
 		range_circle.show()
-		current_target = null
+		assign_target(null)
 		shoot_timer.stop()
 	else:
 		range_circle.hide()
 		call_deferred("_check_initial_overlap")
+
+func assign_target(new_target: Node2D) -> void:
+	current_target = new_target
+	if is_instance_valid(current_target):
+		last_target_position = current_target.global_position
+		estimated_target_velocity = Vector2.ZERO
+	else:
+		estimated_target_velocity = Vector2.ZERO
 
 func _check_initial_overlap() -> void:
 	if not is_placed:
@@ -30,8 +41,10 @@ func _check_initial_overlap() -> void:
 	var bodies = range_area.get_overlapping_bodies()
 	for body in bodies:
 		if is_instance_valid(body) and body.is_in_group("enemies") and body.health > 0:
-			current_target = body
-			try_shoot()
+			assign_target(body)
+			if shoot_timer.is_stopped():
+				shoot_projectile()
+				shoot_timer.start()
 			break
 
 func set_range_circle_visibility(is_visible: bool) -> void:
@@ -53,11 +66,16 @@ func is_valid_spot() -> bool:
 		return false
 	return true
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not is_placed:
 		return
+		
 	if is_instance_valid(current_target):
 		$Sprite2D.look_at(current_target.global_position)
+		
+		if delta > 0:
+			estimated_target_velocity = (current_target.global_position - last_target_position) / delta
+		last_target_position = current_target.global_position
 	else:
 		find_next_target()
 
@@ -65,57 +83,78 @@ func try_shoot() -> void:
 	if not is_instance_valid(current_target):
 		return
 		
-	# Only shoot if the cooldown timer is finished (stopped)
 	if shoot_timer.is_stopped():
 		shoot_projectile()
+		shoot_timer.start()
 
 func shoot_projectile() -> void:
 	if not is_instance_valid(current_target):
-		shoot_timer.stop()
 		return
 		
 	var bullet = projectile_scene.instantiate() as Area2D
 	get_parent().add_child(bullet)
 	bullet.global_position = self.global_position
-	if "direction" in bullet:
-		bullet.direction = (current_target.global_position - self.global_position).normalized()
 	
-	# Start the cooldown timer. Because it's One-Shot, it will wait out 
-	# its wait_time before firing again via the timeout signal.
-	shoot_timer.start()
+	var shoot_direction = (current_target.global_position - self.global_position).normalized()
+	
+	if predicts_movement and "speed" in bullet and bullet.speed > 0:
+		var target_pos = current_target.global_position
+		var target_vel = estimated_target_velocity
+		var bullet_speed = bullet.speed
+		
+		var to_target = target_pos - self.global_position
+		var a = target_vel.dot(target_vel) - (bullet_speed * bullet_speed)
+		var b = 2.0 * to_target.dot(target_vel)
+		var c = to_target.dot(to_target)
+		
+		var discriminant = (b * b) - (4.0 * a * c)
+		if discriminant >= 0:
+			var t = (-b - sqrt(discriminant)) / (2.0 * a)
+			if t > 0:
+				var intercept_pos = target_pos + (target_vel * t)
+				shoot_direction = (intercept_pos - self.global_position).normalized()
+
+	if "direction" in bullet:
+		bullet.direction = shoot_direction
 
 func _on_timer_timeout() -> void:
 	if not is_placed:
 		return
+		
 	if is_instance_valid(current_target):
 		shoot_projectile()
+		shoot_timer.start()
 	else:
-		shoot_timer.stop()
+		find_next_target()
 
 func _on_enemy_entered(body: Node2D) -> void:
 	if not is_placed:
 		return
 	if body.is_in_group("enemies") and not is_instance_valid(current_target):
-		current_target = body
-		try_shoot()
+		assign_target(body)
+		if shoot_timer.is_stopped():
+			shoot_projectile()
+			shoot_timer.start()
 
 func _on_enemy_exited(body: Node2D) -> void:
 	if not is_placed:
 		return
 	if body == current_target:
-		current_target = null
-		shoot_timer.stop()
+		assign_target(null)
 		find_next_target()
 
 func find_next_target() -> void:
 	var bodies = range_area.get_overlapping_bodies()
 	for b in bodies:
 		if is_instance_valid(b) and b.is_in_group("enemies") and b.health > 0:
-			current_target = b
-			try_shoot()
+			assign_target(b)
+			if shoot_timer.is_stopped():
+				shoot_projectile()
+				shoot_timer.start()
 			return
-	current_target = null
+			
+	assign_target(null)
 	shoot_timer.stop()
 
-func _on_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+func _on_body_entered(_body: Node2D) -> void:
+	pass
