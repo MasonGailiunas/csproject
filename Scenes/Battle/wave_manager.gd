@@ -86,6 +86,8 @@ func _on_enemy_defeated() -> void:
 		else:
 			between_rounds = true
 			deck.draw_cards(1)
+			$"../MainTower/maintowerhealth".energy += 20
+			print("ENERGY +20")
 	
 func nextwave() -> void:
 	print("NEXT WAVE")

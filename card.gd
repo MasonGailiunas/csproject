@@ -6,7 +6,7 @@ signal hovered_off
 var in_return_box
 
 var type
-@export var cost = 0
+@export var cost: int = 0
 @export var rarity = 0
 @export_file("*.tscn") var tower_scene_path: String
 @export var damage = 0
@@ -59,6 +59,9 @@ func set_interactibility(set_type: int):
 		interactable = true
 
 func can_play() -> bool:
+	var card_manager_ref = get_parent().get_parent()
+	if card_manager_ref.get_main_tower().energy < cost:
+		return false
 	return true
 
 func play_card():
@@ -67,3 +70,4 @@ func play_card():
 	card_manager_ref.get_hand().discard_card(self)
 	set_interactibility(1)
 	card_manager_ref.get_hand().update_hand_position()
+	card_manager_ref.get_main_tower().energy -= cost

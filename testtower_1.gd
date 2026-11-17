@@ -12,7 +12,7 @@ var last_target_position: Vector2 = Vector2.ZERO
 var estimated_target_velocity: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
-	range_circle.apply_scale(Vector2(2,2))
+	range_circle.apply_scale(Vector2(2, 2))
 	range_circle.modulate.a = 0.5
 	if not shoot_timer.timeout.is_connected(_on_timer_timeout):
 		shoot_timer.timeout.connect(_on_timer_timeout)
@@ -43,7 +43,6 @@ func _check_initial_overlap() -> void:
 		if is_instance_valid(body) and body.is_in_group("enemies") and body.health > 0:
 			assign_target(body)
 			if shoot_timer.is_stopped():
-				shoot_projectile()
 				shoot_timer.start()
 			break
 
@@ -74,7 +73,8 @@ func _process(delta: float) -> void:
 		$Sprite2D.look_at(current_target.global_position)
 		
 		if delta > 0:
-			estimated_target_velocity = (current_target.global_position - last_target_position) / delta
+			var instantaneous_velocity = (current_target.global_position - last_target_position) / delta
+			estimated_target_velocity = estimated_target_velocity.lerp(instantaneous_velocity, 0.3)
 		last_target_position = current_target.global_position
 	else:
 		find_next_target()
@@ -133,7 +133,6 @@ func _on_enemy_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies") and not is_instance_valid(current_target):
 		assign_target(body)
 		if shoot_timer.is_stopped():
-			shoot_projectile()
 			shoot_timer.start()
 
 func _on_enemy_exited(body: Node2D) -> void:
@@ -154,7 +153,6 @@ func find_next_target() -> void:
 			return
 			
 	assign_target(null)
-	shoot_timer.stop()
 
 func _on_body_entered(_body: Node2D) -> void:
 	pass

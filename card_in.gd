@@ -23,5 +23,4 @@ func instance_card():
 
 func transfer_common_variables(card):
 	card.type = type
-	card.cost = cost
 	card.rarity = rarity
