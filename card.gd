@@ -77,3 +77,4 @@ func play_card():
 	set_interactibility(1)
 	card_manager_ref.get_hand().update_hand_position()
 	card_manager_ref.get_main_tower().energy -= cost
+	print(card_manager_ref.get_main_tower().energy)

@@ -85,9 +85,10 @@ func _on_enemy_defeated() -> void:
 			nextwave()
 		else:
 			between_rounds = true
+			SignalBus.round_ended.emit() #SIGNALS
 			deck.draw_cards(1)
-			$"../MainTower/maintowerhealth".energy += 20
-			print("ENERGY +20")
+			$"../MainTower/maintowerhealth".energy += 2
+			print("ENERGY +2")
 	
 func nextwave() -> void:
 	print("NEXT WAVE")
