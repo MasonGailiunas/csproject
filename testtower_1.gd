@@ -6,6 +6,7 @@ extends Area2D
 @export var range_area: Area2D
 @export var shoot_timer: Timer
 @export var damage : int
+@export var predicts_movement: bool = false
 
 var mods = []
 

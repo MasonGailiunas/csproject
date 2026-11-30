@@ -5,7 +5,7 @@ signal hovered
 signal hovered_off
 var in_return_box
 
-@export var cost = 0
+@export var cost: int = 0
 @export var rarity = 0
 @export_file("*.tscn") var tower_scene_path: String
 @export var damage: int = 0
