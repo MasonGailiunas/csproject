@@ -11,6 +11,7 @@ var in_return_box
 @export var damage: int = 0
 @export var block = 0
 @export var draw_add = 0
+@export var status_effects: Array[int] = []
 
 var interactable
 
@@ -20,6 +21,7 @@ func _ready() -> void:
 	get_parent().get_parent().connect_card_signals(self)
 
 func _process(delta: float) -> void:
+	display_status_effects(status_effects)
 	if $RichTextLabel.text.contains("{d}"):
 		$RichTextLabel.text = $RichTextLabel.text.replace("{d}", str(damage))
 	if $RichTextLabel.text.contains("{b}"):
@@ -31,6 +33,11 @@ func _process(delta: float) -> void:
 			$RichTextLabel.text = $RichTextLabel.text.replace("{s;}", "s")
 		else:
 			$RichTextLabel.text = $RichTextLabel.text.replace("{s;}", "")
+			
+func display_status_effects(list):
+	for i in list:
+		if $RichTextLabel.text.contains("{"+str(list.find(i))+"}"):
+			$RichTextLabel.text = $RichTextLabel.text.replace("{"+str(list.find(i))+"}", str(i))
 
 func _on_area_2d_mouse_entered() -> void:
 	emit_signal("hovered", self)
