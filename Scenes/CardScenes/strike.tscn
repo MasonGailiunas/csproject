@@ -12,6 +12,7 @@
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_geis3")
 tower_scene_path = "uid://cdgjumh6qsggq"
+damage = 16
 
 [node name="CardBoarder" type="Sprite2D" parent="." unique_id=198251320]
 z_index = 1
@@ -22,6 +23,7 @@ position = Vector2(0, -25)
 texture = ExtResource("3_geis3")
 
 [node name="CardSprite" type="Sprite2D" parent="." unique_id=1762171904]
+modulate = Color(0.62568575, 0.42541113, 0.8926497, 1)
 texture = ExtResource("4_geis3")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=973545496]
@@ -50,7 +52,7 @@ scale = Vector2(0.2, 0.2)
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("5_l6v37")
 theme_override_font_sizes/normal_font_size = 30
-text = "Effect card
+text = "Spell card
 Deals {d} damage"
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
