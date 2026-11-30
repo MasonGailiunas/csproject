@@ -96,3 +96,7 @@ func get_card_return_box():
 
 func get_placement_manager():
 	return $"../../PlacementManager"
+
+func get_main_tower():
+	return $"../../MainTower/maintowerhealth"
+	

@@ -4,20 +4,31 @@ extends Node2D
 @export var path_node: Path2D
 
 @onready var spawn_timer: Timer = $SpawnTimer
+@onready var deck: Node2D = $"../CardScene/PlayerDeck"
+
+const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn") #change to you win screen or whatever
 
 var current_wave_index: int = 0
 var active_enemies: int = 0
+var between_rounds: bool = false
 
 var enemy_spawn_queue: Array[PackedScene] = []
 
 func _ready() -> void:
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	start_wave(current_wave_index)
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("SpacebarPressed"):
+		if between_rounds:
+			nextwave()
 
 func start_wave(index: int) -> void:
+	between_rounds = false
 	print("WAVE STARTED")
 	if index >= waves.size():
 		print("All waves completed! Victory!")
+		get_tree().change_scene_to_packed(GAME_OVER_SCENE)
 		return
 		
 	current_wave_index = index
@@ -70,5 +81,14 @@ func _on_enemy_defeated() -> void:
 	
 	if enemy_spawn_queue.is_empty() and active_enemies <= 0:
 		await get_tree().create_timer(2.0).timeout
-		print("NEXT WAVE")
-		start_wave(current_wave_index + 1)
+		if current_wave_index >= (waves.size() - 1):
+			nextwave()
+		else:
+			between_rounds = true
+			deck.draw_cards(1)
+			$"../MainTower/maintowerhealth".energy += 20
+			print("ENERGY +20")
+	
+func nextwave() -> void:
+	print("NEXT WAVE")
+	start_wave(current_wave_index + 1)

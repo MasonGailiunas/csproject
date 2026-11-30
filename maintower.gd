@@ -31,6 +31,9 @@ const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn")
 @export var tower_health: float
 @onready var lost: bool = false
 
+var defend: float = 0
+@onready var energy: int = 100
+
 func _ready() -> void:
 	pass 
 
@@ -41,8 +44,17 @@ func takedamage(damage: float) -> void:
 	if lost: 
 		return
 		
-	tower_health -= damage
-	print("TOWER HEALTH: " + str(tower_health))
+	if defend <= 0:
+		tower_health -= damage
+		print("TOWER HEALTH: " + str(tower_health))
+	else:
+		defend -= damage
+		print("DEFEND SAVED: " + str(damage) + " HEALTH")
+		print("DEFEND LEFT: " + str(defend))
+		if defend < 0:
+			tower_health += defend
+			print("TOWER HEALTH: " + str(tower_health) + " HEALTH")
+			defend = 0
 	
 	if tower_health <= 0:
 		lost = true

@@ -18,9 +18,4 @@ func _process(delta: float) -> void:
 func instance_card():
 	var new_card = load("res://Scenes/CardScenes/" + type + ".tscn").instantiate() # instantiate doesn't fully add it
 	add_child(new_card) # Add here
-	transfer_common_variables(new_card)
 	return new_card
-
-func transfer_common_variables(card):
-	card.cost = cost
-	card.rarity = rarity

@@ -89,7 +89,7 @@ func start_placement_mode_t2() -> void:
 	current_preview.set_preview_mode(true)
 
 func start_placement_mode(path: String) -> void:
-	current_preview = load(path).instantiate() 
+	current_preview = load(path).instantiate()
 	add_child(current_preview)
 	current_preview.set_preview_mode(true)
 
