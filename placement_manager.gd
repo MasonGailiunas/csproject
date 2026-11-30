@@ -9,6 +9,7 @@ var tower: Area2D = null
 var source_id = 0
 
 var occupied_tiles: Array[Vector2i] = []
+var structures_placed: Array[Area2D] = []
 
 func _ready() -> void:
 	pass
@@ -20,29 +21,31 @@ func _input(event: InputEvent) -> void:
 		#start_placement_mode_t2()
 		
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if current_preview and current_preview.is_valid_spot():
-			
-			var local_grid_pos = get_local_grid_pos()
-			var snapped_world_pos = tile_map_layer.to_global(tile_map_layer.map_to_local(local_grid_pos))
-	
-			var source_id = get_source_id(get_local_grid_pos())
-	
-			current_preview.global_position = snapped_world_pos
-			if source_id == 0 and current_preview.is_valid_spot() and not occupied_tiles.has(local_grid_pos):
-				finalize_placement(local_grid_pos)
+		var gadget = check_for_gadgets()
+		if gadget != null: if gadget.can_activate(): gadget.activate()
 
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-		if current_preview:
-			cancel_placement()
+		pass # Check tower stats and set target priority
+
+func check_for_gadgets():
+	if occupied_tiles.has(get_local_grid_pos()):
+		if structures_placed[occupied_tiles.find(get_local_grid_pos())].is_in_group("gadgets"):
+			return structures_placed[occupied_tiles.find(get_local_grid_pos())]
+	return null
 
 func get_local_grid_pos():
 	var mouse_pos = get_global_mouse_position()
 	var local_grid_pos = tile_map_layer.local_to_map(tile_map_layer.to_local(mouse_pos))
 	return local_grid_pos
 
-func get_source_id(local_grid_pos):
-	return tile_map_layer.get_cell_source_id(local_grid_pos)
-
+func check_valid_source_id(list) -> bool:
+	var found
+	for i in list:
+		if tile_map_layer.get_cell_source_id(get_local_grid_pos()) == i:
+			found = true
+	if found: return true
+	return false
+	
 func _process(_delta: float) -> void:
 	if current_preview:
 		update_preview_position()
@@ -102,15 +105,16 @@ func update_preview_position() -> void:
 	
 	current_preview.global_position = snapped_world_pos
 	
-	if current_preview.is_valid_spot() and source_id == 0 and not occupied_tiles.has(local_grid_pos):
+	if current_preview.is_valid_spot():
 			current_preview.modulate = Color(0.5, 1.0, 0.5, 0.6)
 	else:
 		current_preview.modulate = Color(1.0, 0.5, 0.5, 0.6)
-
+		
 func finalize_placement(grid_pos: Vector2i) -> void:
 	current_preview.set_preview_mode(false)
-	current_preview.shoot_timer.stop()
 	occupied_tiles.append(grid_pos) 
+	structures_placed.append(current_preview)
+	current_preview.is_placed = true
 	tower = current_preview
 	current_preview = null
 
