@@ -130,3 +130,7 @@ func finalize_spell_placement(grid_pos: Vector2i):
 func cancel_placement() -> void:
 	current_preview.queue_free()
 	current_preview = null
+
+
+func get_main_tower():
+	return $"../MainTower/maintowerhealth"

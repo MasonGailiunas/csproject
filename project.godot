@@ -21,6 +21,7 @@ Events="*uid://0w66xj2pnl3h"
 BackgroundMusic="*uid://bk4uyebd4w4q6"
 AudioManager="*uid://dantk1ay7ra7x"
 Player="*uid://c82ifmw4o7uge"
+SignalBus="*uid://c0mpgiwged5cn"
 
 [display]
 

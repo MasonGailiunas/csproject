@@ -25,6 +25,8 @@ func create_starting_deck():
 			new_card_in.type = "defend"
 		if (i > 7):
 			new_card_in.type = "balista_card"
+		if (i == 10):
+			new_card_in.type = "energizer_gadget_card"
 		if (i == 11):
 			new_card_in.type = "draw2"
 		if (i == 12):
