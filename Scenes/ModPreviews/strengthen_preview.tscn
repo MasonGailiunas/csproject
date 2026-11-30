@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hpd1oxrfbnw0"]
 
 [ext_resource type="Script" uid="uid://fdlqi8exx38t" path="res://Scenes/ModPreviews/strengthen_preview.gd" id="1_bymjw"]
-[ext_resource type="Texture2D" uid="uid://bh3vpptk4dtkt" path="res://images/Art/ModPreview.png" id="2_il0bw"]
+[ext_resource type="Texture2D" uid="uid://bh3vpptk4dtkt" path="res://images/Art/Spell Anims/ModPreview.png" id="2_il0bw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p5yft"]
 radius = 7.0
