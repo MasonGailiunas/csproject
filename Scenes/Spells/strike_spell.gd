@@ -1,16 +1,24 @@
 extends spell
 
 @onready var animated_sprite = $"range circle area/AnimatedSprite2D"
-
+@onready var visual_time = $VisualTime
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+var hidden_time: float = 0.0
+const DELETE_DELAY: float = 3.0
+
 func _process(delta: float) -> void:
-	pass
-		
+	if not visible:
+		hidden_time += delta
+		if hidden_time >= DELETE_DELAY:
+			queue_free()
+	else:
+		# Reset the timer if the scene becomes visible again
+		hidden_time = 0.0
+
 
 func set_preview_mode(is_preview: bool) -> void:
 	super.set_preview_mode(is_preview)
