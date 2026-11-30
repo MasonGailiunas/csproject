@@ -28,7 +28,7 @@ func create_starting_deck():
 		if (i == 11):
 			new_card_in.type = "draw2"
 		if (i == 12):
-			new_card_in.type = "frost_spear_serpent_card"
+			new_card_in.type = "wooden_stakes_card"
 		true_deck.insert(0, new_card_in)
 		
 func create_instanced_deck():
