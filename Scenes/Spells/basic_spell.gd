@@ -5,7 +5,6 @@ class_name spell
 @export var range_area: Area2D
 var current_target: Node2D = null
 @export var active_time : Timer
-@export var animated_sprite: AnimatedSprite2D
 var damage
 var target_enenmies = []
 

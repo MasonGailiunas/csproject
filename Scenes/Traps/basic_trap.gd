@@ -38,7 +38,7 @@ func can_trigger(enemy: Node2D) -> bool:
 
 func trigger(body: Node2D):
 	open = true
-	cooldown.start(2)
+	cooldown.start(cooldown.wait_time)
 	on_trigger(body)
 	
 func on_trigger(body: Node2D):

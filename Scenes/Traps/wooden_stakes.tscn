@@ -21,5 +21,7 @@ scale = Vector2(1.6, 1.6)
 texture = ExtResource("2_n160d")
 
 [node name="Cooldown" type="Timer" parent="." unique_id=513464547]
+wait_time = 0.05
+one_shot = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,23 +1,30 @@
 extends spell
 
 @onready var visual_time = $VisualTime
+@onready var animated_sprite = $AnimatedSprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
-
+	animated_sprite.hide()
+	animated_sprite.stop()
+	animated_sprite.animation_finished.connect(queue_free)
 
 var hidden_time: float = 0.0
 const DELETE_DELAY: float = 3.0
 
-func _process(delta: float) -> void:
-	if not visible:
-		await animated_sprite.animation_finished
-		queue_free()
 
 
 func set_preview_mode(is_preview: bool) -> void:
 	super.set_preview_mode(is_preview)
-
+	if is_preview:
+		animated_sprite.hide()
+		animated_sprite.stop()
+	else:
+		range_circle.hide()
+		animated_sprite.position = Vector2.ZERO   # was: global_position = get_global_mouse_position()
+		animated_sprite.show()
+		animated_sprite.frame = 0
+		animated_sprite.play("strike_spell")
 
 func set_range_circle_visibility(is_visible: bool) -> void:
 	super.set_range_circle_visibility(is_visible)
