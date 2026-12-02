@@ -5,7 +5,6 @@ class_name spell
 @export var range_area: Area2D
 var current_target: Node2D = null
 @export var active_time : Timer
-@export var animated_sprite: AnimatedSprite2D
 var damage
 var target_enenmies = []
 
@@ -13,8 +12,6 @@ var target_enenmies = []
 func _ready() -> void:
 	range_circle.apply_scale(Vector2(2,2))
 	range_circle.modulate.a = 0.5
-	animated_sprite.hide()
-	animated_sprite.stop()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -26,15 +23,9 @@ func set_preview_mode(is_preview: bool) -> void:
 	if is_preview:
 		range_circle.show()
 		current_target = null
-		animated_sprite.hide()
-		animated_sprite.stop()
 		
 	else:
 		range_circle.hide()
-		animated_sprite.global_position = range_circle.global_position
-		animated_sprite.show()
-		animated_sprite.frame = 0
-		animated_sprite.play("strike_spell")
 		
 		# Sweep for any beefy enemies already sitting here when placed
 		var bodies = range_area.get_overlapping_bodies()
