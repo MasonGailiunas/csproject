@@ -119,8 +119,8 @@ func finalize_placement(grid_pos: Vector2i) -> void:
 	current_preview = null
 
 func finalize_spell_placement(grid_pos: Vector2i):
+	current_preview.global_position = tile_map_layer.to_global(tile_map_layer.map_to_local(grid_pos))
 	current_preview.set_preview_mode(false)
-	current_preview.position = grid_pos
 	current_preview.active_time.start()
 	tower = current_preview
 	current_preview = null
@@ -130,3 +130,7 @@ func finalize_spell_placement(grid_pos: Vector2i):
 func cancel_placement() -> void:
 	current_preview.queue_free()
 	current_preview = null
+
+
+func get_main_tower():
+	return $"../MainTower/maintowerhealth"

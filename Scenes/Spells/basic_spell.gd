@@ -23,6 +23,7 @@ func set_preview_mode(is_preview: bool) -> void:
 	if is_preview:
 		range_circle.show()
 		current_target = null
+		
 	else:
 		range_circle.hide()
 		
@@ -32,7 +33,8 @@ func set_preview_mode(is_preview: bool) -> void:
 			if is_instance_valid(body) and body.is_in_group("enemies") and body.health > 0:
 				current_target = body
 				break
-				
+		
+		
 func set_range_circle_visibility(is_visible: bool) -> void:
 	if is_visible:
 		range_circle.show()

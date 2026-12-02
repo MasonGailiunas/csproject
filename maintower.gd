@@ -32,7 +32,7 @@ const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn")
 @onready var lost: bool = false
 
 var defend: float = 0
-@onready var energy: int = 100
+@onready var energy: int = 10
 
 func _ready() -> void:
 	pass 

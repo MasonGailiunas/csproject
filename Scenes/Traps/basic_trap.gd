@@ -2,8 +2,9 @@ extends Area2D
 class_name trap
 
 @export var is_placed: bool = false
-@export var damage : int
+var damage 
 @export var open: bool
+@export var cooldown: Timer
 
 var mods = []
 
@@ -33,14 +34,15 @@ func is_valid_spot() -> bool:
 	return true
 
 func can_trigger(enemy: Node2D) -> bool:
-	return true
+	return cooldown.time_left <= 0
 
-func trigger():
+func trigger(body: Node2D):
 	open = true
-	on_trigger()
+	cooldown.start(cooldown.wait_time)
+	on_trigger(body)
 	
-func on_trigger():
+func on_trigger(body: Node2D):
 	print("triggered")
 
 func _on_body_entered(body: Node2D) -> void:
-	if is_placed: if body.is_in_group("enemies"): if can_trigger(body): trigger()
+	if is_placed: if body.is_in_group("enemies"): if can_trigger(body): trigger(body)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cw864lpxttgg8"
-path="res://.godot/imported/Strike_Spell.png-cdf2415f0e410494353cf1fcf9055c55.ctex"
+uid="uid://bh3vpptk4dtkt"
+path="res://.godot/imported/ModPreview.png-672e61d351760e17872135fc1a2c2c23.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/Art/Strike_Spell.png"
-dest_files=["res://.godot/imported/Strike_Spell.png-cdf2415f0e410494353cf1fcf9055c55.ctex"]
+source_file="res://images/Art/Spell Anims/ModPreview.png"
+dest_files=["res://.godot/imported/ModPreview.png-672e61d351760e17872135fc1a2c2c23.ctex"]
 
 [params]
 
