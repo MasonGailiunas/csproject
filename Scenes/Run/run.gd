@@ -1,7 +1,15 @@
 class_name Run
 extends Node
 
-const BATTLE_SCENE := preload("res://Scenes/Campfire/campfire.tscn")
+#battles
+#const BATTLE_SCENE_1 := preload("res://Scenes/Battles/battle1.tscn")
+#const BATTLE_SCENE_2 := preload("res://Scenes/Battles/battle2.tscn")
+#const BATTLE_SCENE_3 := preload("res://Scenes/Battles/battle3.tscn")
+#const BATTLE_SCENE_4 := preload("res://Scenes/Battles/battle4.tscn")
+#const BATTLE_SCENE_5 := preload("res://Scenes/Battles/battle5.tscn")
+#const BATTLE_SCENE_6 := preload("res://Scenes/Battles/battle6.tscn")
+
+#others
 const BATTLE_REWARD_SCENE := preload("res://Scenes/Campfire/campfire.tscn")
 const CAMPFIRE_SCENE := preload("res://Scenes/Campfire/campfire.tscn")
 const SHOP_SCENE := preload("res://Scenes/Shop/shop.tscn")
@@ -29,11 +37,15 @@ func _start_run() -> void:
 	map.show_map()
 
 
-func _change_view(scene: PackedScene) -> void:
+func _change_view(scene: Variant) -> void:
 	_clear_view()
 	map.hide_map()
 	get_tree().paused = false
-	current_view.add_child(scene.instantiate())
+	
+	if scene is PackedScene:
+		current_view.add_child(scene.instantiate())
+	elif scene is Node:
+		current_view.add_child(scene)
 
 func _clear_view() -> void:
 	for child in current_view.get_children():
@@ -50,6 +62,7 @@ func _show_map() -> void:
 func _return_to_map() -> void:
 	_show_map()
 	map.unlock_next_rooms()
+	
 
 
 func _setup_event_connections() -> void:
@@ -63,7 +76,7 @@ func _setup_event_connections() -> void:
 	Events.occurrence_exited.connect(_return_to_map)
 	Events.smith_exited.connect(_return_to_map)
 
-	battle_button.pressed.connect(_change_view.bind(BATTLE_SCENE))
+	battle_button.pressed.connect(func(): _change_view(load("res://Scenes/Battles/battle" + str(Global.battle_num) + ".tscn")))
 	campfire_button.pressed.connect(_change_view.bind(CAMPFIRE_SCENE))
 	map_button.pressed.connect(_show_map)
 	reward_button.pressed.connect(_change_view.bind(REWARD_SCENE))
@@ -76,8 +89,10 @@ func _setup_event_connections() -> void:
 
 func _on_map_exited(room: Room) -> void:
 	match room.type:
-		Room.Type.MONSTER:
-			_change_view(BATTLE_SCENE)
+		#battles
+		Room.Type.BATTLE:
+			_change_view(load("res://Scenes/Battles/battle" + str(Global.battle_num) + ".tscn"))
+		#others
 		Room.Type.CAMPFIRE:
 			_change_view(CAMPFIRE_SCENE)
 		Room.Type.SHOP:

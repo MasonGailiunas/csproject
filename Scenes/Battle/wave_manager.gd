@@ -7,6 +7,7 @@ extends Node2D
 @onready var deck: Node2D = $"../CardScene/PlayerDeck"
 
 const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn") #change to you win screen or whatever
+const map := preload("res://Scenes/Run/run.tscn")
 
 var current_wave_index: int = 0
 var active_enemies: int = 0
@@ -28,7 +29,8 @@ func start_wave(index: int) -> void:
 	print("WAVE STARTED")
 	if index >= waves.size():
 		print("All waves completed! Victory!")
-		get_tree().change_scene_to_packed(GAME_OVER_SCENE)
+		get_tree().change_scene_to_packed(map)
+		Global.battle_num += 1
 		return
 		
 	current_wave_index = index
@@ -93,3 +95,4 @@ func _on_enemy_defeated() -> void:
 func nextwave() -> void:
 	print("NEXT WAVE")
 	start_wave(current_wave_index + 1)
+	

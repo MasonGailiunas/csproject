@@ -179,7 +179,7 @@ func generate_map() -> Array[Array]:
 
 	for segment in SEGMENTS:
 		# Single battle room for this segment
-		map_data.append([_make_room(current_row, 1, Room.Type.MONSTER)])
+		map_data.append([_make_room(current_row, 1, Room.Type.BATTLE)])
 		current_row += 1
 
 		# Branch rows: 3 wide, non-combat
@@ -191,7 +191,7 @@ func generate_map() -> Array[Array]:
 			current_row += 1
 
 	# Final battle room the last branch funnels into
-	map_data.append([_make_room(current_row, 1, Room.Type.MONSTER)])
+	map_data.append([_make_room(current_row, 1, Room.Type.BATTLE)])
 
 	_connect_all_segments()
 	return map_data

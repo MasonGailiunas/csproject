@@ -61,7 +61,7 @@ const ICONS := {
 	Room.Type.SHOP: [preload("res://images/Art/Room_Icons/Shop_Icon.png"), Vector2.ONE],
 	Room.Type.TREASURE: [preload("res://images/Art/Room_Icons/Treasure_Icon.png"), Vector2.ONE],
 	Room.Type.OCCURRENCE: [preload("res://images/Art/Room_Icons/Occurrence_Icon.png"), Vector2.ONE],
-	Room.Type.MONSTER: [preload("res://images/Art/Room_Icons/Battle_Icon.png"), Vector2(0.25, 0.25)],
+	Room.Type.BATTLE: [preload("res://images/Art/Room_Icons/Battle_Icon.png"), Vector2(0.25, 0.25)],
 	Room.Type.SMITH: [preload("res://images/Art/Room_Icons/Smith_Icon.png"), Vector2.ONE]
 }
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="csproject"
-run/main_scene="uid://vbdnktli7oxn"
+run/main_scene="uid://cv1ujewovkbku"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -22,6 +22,7 @@ BackgroundMusic="*uid://bk4uyebd4w4q6"
 AudioManager="*uid://dantk1ay7ra7x"
 Player="*uid://c82ifmw4o7uge"
 SignalBus="*uid://c0mpgiwged5cn"
+Global="*uid://c2s5p2pnr14gi"
 
 [display]
 
