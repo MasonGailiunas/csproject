@@ -25,7 +25,7 @@ func trigger(body: Node2D):
 func on_trigger(body: Node2D):
 	body.takedamage(damage)
 	durability -= 1
-	super.trigger(body)
+	super.on_trigger(body)
 	if durability <= 0:
 		queue_free()
 
