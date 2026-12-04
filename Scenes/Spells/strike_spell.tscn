@@ -110,6 +110,7 @@ sprite_frames = SubResource("SpriteFrames_kuv1p")
 animation = &"strike_spell"
 frame = 4
 frame_progress = 1.0
+speed_scale = 2.0
 
 [node name="ActiveTime" type="Timer" parent="." unique_id=1362639136]
 wait_time = 0.1
