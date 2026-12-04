@@ -1,5 +1,6 @@
 extends trap
 var durability: int = 2
+@export var anim: AnimatedSprite2D
 
 func _ready() -> void:
 	super._ready()
@@ -28,6 +29,7 @@ func on_trigger(body: Node2D):
 	super.on_trigger(body)
 	if durability <= 0:
 		queue_free()
+	anim.frame += 1
 
 func _on_body_entered(body: Node2D) -> void:
 	super._on_body_entered(body)
