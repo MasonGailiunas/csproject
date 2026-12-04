@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://drerbofr15lkf"]
 
-[ext_resource type="Script" uid="uid://cpdlm5jvn4g1" path="res://Scenes/CardScenes/molotov_cocktail.gd" id="1_va4lm"]
-[ext_resource type="Texture2D" uid="uid://cbsoghgd4oevn" path="res://images/CardLayers/CardBoarders/CommonCardBoarder.png" id="2_ikr07"]
-[ext_resource type="Texture2D" uid="uid://c3wnud60psqms" path="res://images/CardLayers/CardArt/molotov.png" id="3_ikr07"]
-[ext_resource type="Texture2D" uid="uid://dtlniq04l5h0c" path="res://images/CardLayers/CardBackground.png" id="4_f0wqj"]
-[ext_resource type="FontFile" uid="uid://dlbpemo2c4ft" path="res://VerilySerifMono.otf" id="5_qap77"]
-
+[ext_resource type="Script" uid="uid://cpdlm5jvn4g1" path="res://Scenes/CardScenes/molotov.gd" id="1_dibyo"]
+[ext_resource type="Texture2D" uid="uid://cbsoghgd4oevn" path="res://images/CardLayers/CardBoarders/CommonCardBoarder.png" id="2_ld3td"]
+[ext_resource type="Texture2D" uid="uid://c3wnud60psqms" path="res://images/CardLayers/CardArt/molotov.png" id="3_owdxk"]
+[ext_resource type="Texture2D" uid="uid://dtlniq04l5h0c" path="res://images/CardLayers/CardBackground.png" id="4_36sup"]
+[ext_resource type="FontFile" uid="uid://dlbpemo2c4ft" path="res://VerilySerifMono.otf" id="5_da65y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_euvxj"]
 
 [node name="Card" type="Node2D" unique_id=292329637]
 scale = Vector2(1.5, 1.5)
-script = ExtResource("1_va4lm")
+script = ExtResource("1_dibyo")
+tower_scene_path = "uid://b1kmxbhol6dha"
 
 [node name="CardBoarder" type="Sprite2D" parent="." unique_id=198251320]
 z_index = 1
-texture = ExtResource("2_ikr07")
+texture = ExtResource("2_ld3td")
 
 [node name="CardArt" type="Sprite2D" parent="." unique_id=5631095]
 position = Vector2(0, -25)
-texture = ExtResource("3_ikr07")
+texture = ExtResource("3_owdxk")
 
 [node name="CardSprite" type="Sprite2D" parent="." unique_id=1762171904]
-texture = ExtResource("4_f0wqj")
+texture = ExtResource("4_36sup")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=973545496]
 collision_layer = 16
@@ -45,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.28, 0.28)
 size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("5_qap77")
+theme_override_fonts/font = ExtResource("5_da65y")
 theme_override_font_sizes/font_size = 30
 text = "Molotov"
 text_direction = 3
@@ -57,7 +57,7 @@ offset_right = 324.0
 offset_bottom = 255.33333
 scale = Vector2(0.2, 0.2)
 theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_fonts/normal_font = ExtResource("5_qap77")
+theme_override_fonts/normal_font = ExtResource("5_da65y")
 theme_override_font_sizes/normal_font_size = 30
 text = "Effect card
 Deals {d} damage Over time"

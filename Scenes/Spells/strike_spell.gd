@@ -2,6 +2,7 @@ extends spell
 
 @onready var visual_time = $VisualTime
 @onready var animated_sprite = $AnimatedSprite2D
+@onready var preview = $Sprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
@@ -20,6 +21,7 @@ func set_preview_mode(is_preview: bool) -> void:
 		animated_sprite.hide()
 		animated_sprite.stop()
 	else:
+		preview.hide()
 		range_circle.hide()
 		animated_sprite.position = Vector2.ZERO   # was: global_position = get_global_mouse_position()
 		animated_sprite.show()
@@ -31,7 +33,7 @@ func set_range_circle_visibility(is_visible: bool) -> void:
 		
 
 func is_valid_spot() -> bool:
-	return super.is_valid_spot()
+	return super.is_valid_spot() 
 
 		
 func apply_effect_to_targets():
