@@ -9,7 +9,7 @@ extends Node2D
 const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn") #change to you win screen or whatever
 const map := preload("res://Scenes/Run/run.tscn")
 
-var current_wave_index: int = 0
+var current_wave_index: int = -1
 var active_enemies: int = 0
 var between_rounds: bool = false
 
@@ -17,7 +17,7 @@ var enemy_spawn_queue: Array[PackedScene] = []
 
 func _ready() -> void:
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
-	start_wave(current_wave_index)
+	between_rounds = true
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("SpacebarPressed"):
