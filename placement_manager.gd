@@ -116,6 +116,7 @@ func finalize_placement(grid_pos: Vector2i) -> void:
 	structures_placed.append(current_preview)
 	current_preview.is_placed = true
 	tower = current_preview
+	current_preview.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	current_preview = null
 
 func finalize_spell_placement(grid_pos: Vector2i):
@@ -123,6 +124,7 @@ func finalize_spell_placement(grid_pos: Vector2i):
 	current_preview.set_preview_mode(false)
 	current_preview.active_time.start()
 	tower = current_preview
+	current_preview.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	current_preview = null
 	return tower
 	

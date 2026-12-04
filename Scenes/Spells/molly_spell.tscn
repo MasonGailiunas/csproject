@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://b1kmxbhol6dha"]
+
+[ext_resource type="Script" uid="uid://g5adc3wem7d0" path="res://Scenes/Spells/molly_spell.gd" id="1_pwkiv"]
+[ext_resource type="Texture2D" uid="uid://3gqhdcmektq" path="res://images/Art/Spell Anims/Molly_spell.png" id="2_pwkiv"]
+[ext_resource type="Texture2D" uid="uid://cfonxjshaifth" path="res://images/Art/Spell Anims/SpellPreview.png" id="3_pwkiv"]
+[ext_resource type="Texture2D" uid="uid://bibk4wlw5825f" path="res://images/New Piskel-1.png (2).png" id="4_dc4mj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx7et"]
+atlas = ExtResource("2_pwkiv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3p84l"]
+atlas = ExtResource("2_pwkiv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dc4mj"]
+atlas = ExtResource("2_pwkiv")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kuv1p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx7et")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3p84l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dc4mj")
+}],
+"loop": 1,
+"name": &"molly_spell",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p5yft"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ffq7"]
+atlas = ExtResource("3_pwkiv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd7jt"]
+atlas = ExtResource("3_pwkiv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj4wm"]
+atlas = ExtResource("3_pwkiv")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmo6f"]
+atlas = ExtResource("3_pwkiv")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x50ne"]
+atlas = ExtResource("3_pwkiv")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0j8fc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ffq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd7jt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dj4wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmo6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x50ne")
+}],
+"loop": 1,
+"name": &"Spell Preview",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uu5co"]
+radius = 33.02
+
+[node name="Area" type="Area2D" unique_id=13791481 node_paths=PackedStringArray("range_circle", "range_area", "active_time")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_pwkiv")
+range_circle = NodePath("range circle area/range circle")
+range_area = NodePath("range circle area")
+active_time = NodePath("ActiveTime")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=842182758]
+visible = false
+z_index = 1
+scale = Vector2(3.91, 3.91)
+sprite_frames = SubResource("SpriteFrames_kuv1p")
+animation = &"molly_spell"
+frame = 2
+frame_progress = 0.40154672
+
+[node name="ActiveTime" type="Timer" parent="." unique_id=1362639136]
+wait_time = 5.0
+autostart = true
+
+[node name="VisualTime" type="Timer" parent="." unique_id=596318775]
+wait_time = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=298549858]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_p5yft")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1846510754]
+scale = Vector2(1.6, 1.6)
+sprite_frames = SubResource("SpriteFrames_0j8fc")
+animation = &"Spell Preview"
+autoplay = "Spell Preview"
+
+[node name="range circle area" type="Area2D" parent="." unique_id=1917255438]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="range circle area" unique_id=897154620]
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_uu5co")
+
+[node name="range circle" type="Sprite2D" parent="range circle area" unique_id=1544847291]
+show_behind_parent = true
+scale = Vector2(4, 4)
+texture = ExtResource("4_dc4mj")
+
+[connection signal="body_entered" from="range circle area" to="." method="_on_range_circle_area_body_entered"]
+[connection signal="body_exited" from="range circle area" to="." method="_on_range_circle_area_body_exited"]

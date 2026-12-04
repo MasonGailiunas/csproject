@@ -25,15 +25,8 @@ func set_preview_mode(is_preview: bool) -> void:
 	if is_preview:
 		range_circle.show()
 		current_target = null
-		#animated_sprite.hide()
-		#animated_sprite.stop()
-		
 	else:
 		range_circle.hide()
-		#animated_sprite.global_position = range_circle.global_position
-		#animated_sprite.show()
-		#animated_sprite.frame = 0
-		#animated_sprite.play("strike_spell")
 		
 		# Sweep for any beefy enemies already sitting here when placed
 		var bodies = range_area.get_overlapping_bodies()
