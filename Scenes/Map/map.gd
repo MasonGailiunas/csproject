@@ -228,6 +228,7 @@ var camera_edge_y: float
 
 
 func _ready() -> void:
+	print("Map._ready on: ", self)
 	generate_new_map()
 	var map_height := MapGenerator.Y_DIST * (map_data.size() - 1)
 	camera_edge_y = max(0.0, map_height + 200.0 - get_viewport_rect().size.y)
@@ -244,6 +245,7 @@ func _input(event: InputEvent) -> void:
 
 
 func generate_new_map() -> void:
+	print("generate_new_map called! floors_climbed was: ", floors_climbed)
 	floors_climbed = 0
 	map_data = map_generator.generate_map()
 	create_map()
@@ -271,9 +273,12 @@ func unlock_room(which_floor: int = floors_climbed) -> void:
 
 
 func unlock_next_rooms() -> void:
+	print("UNLOCK NEXT | last_room=", last_room, " | next_rooms=", last_room.next_rooms if last_room else null)
+	if last_room == null:
+		return
 	for map_room: MapRoom in rooms.get_children():
 		if last_room.next_rooms.has(map_room.room):
-			print("a")
+			print("UNLOCKING row=", map_room.room.row)
 			map_room.available = true
 
 
@@ -311,6 +316,7 @@ func _connect_lines(room: Room) -> void:
 
 
 func _on_map_room_selected(room: Room) -> void:
+	print("SELECTED room row: ", room.row, " next_rooms count: ", room.next_rooms.size())
 	for map_room: MapRoom in rooms.get_children():
 		if map_room.room.row == room.row:
 			map_room.available = false

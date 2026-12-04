@@ -29,7 +29,7 @@ func start_wave(index: int) -> void:
 	print("WAVE STARTED")
 	if index >= waves.size():
 		print("All waves completed! Victory!")
-		get_tree().change_scene_to_packed(map)
+		Events.battle_won.emit()
 		Global.battle_num += 1
 		return
 		

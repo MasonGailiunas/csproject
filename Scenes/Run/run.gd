@@ -60,6 +60,7 @@ func _show_map() -> void:
 
 # Called when a room's encounter is finished
 func _return_to_map() -> void:
+	print("RETURN TO MAP")
 	_show_map()
 	map.unlock_next_rooms()
 	
@@ -101,3 +102,5 @@ func _on_map_exited(room: Room) -> void:
 			_change_view(OCCURRENCE_SCENE)
 		Room.Type.SMITH:
 			_change_view(SMITH_SCENE)
+		Room.Type.TREASURE:
+			_change_view(TREASURE_SCENE)

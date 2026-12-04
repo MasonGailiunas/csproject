@@ -49,7 +49,7 @@ metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_rcd83"]
 script = ExtResource("8_piyou")
-wave_name = "Wave 2"
+wave_name = "Wave 2 "
 enemy_compositions = Array[ExtResource("9_glsos")]([SubResource("Resource_11rds"), SubResource("Resource_xx4v1")])
 spawn_delay = 1.0
 metadata/_custom_type_script = "uid://dtrcr6rjwutla"

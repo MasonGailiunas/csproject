@@ -102,15 +102,14 @@ func show_selected() -> void:
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if not available or not event.is_action_pressed("left_mouse"):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		print("Area2D clicked! room row=", room.row if room else -1, " available=", available)
+	if not available:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		room.selected = true
 		available = false
 		selected.emit(room)
-
-	room.selected = true
-	animation_player.play("Click")
 
 
 # Called from the "Click" animation (call method track) when it finishes
