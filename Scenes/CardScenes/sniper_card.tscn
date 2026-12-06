@@ -5,8 +5,96 @@
 [ext_resource type="Texture2D" uid="uid://bt1ylppsy48fu" path="res://images/New Piskel-1.png (1).png" id="3_x3xxp"]
 [ext_resource type="Texture2D" uid="uid://dtlniq04l5h0c" path="res://images/CardLayers/CardBackground.png" id="4_05uw3"]
 [ext_resource type="FontFile" uid="uid://dlbpemo2c4ft" path="res://VerilySerifMono.otf" id="5_pb018"]
+[ext_resource type="Texture2D" uid="uid://bi5wk5sl6l8iw" path="res://images/CardLayers/CardTypeIcons.png" id="6_etkid"]
+[ext_resource type="Texture2D" uid="uid://b34udu5e3krr" path="res://images/CardLayers/CardTypeBoarders.png" id="7_05uw3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_euvxj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhtu7"]
+atlas = ExtResource("6_etkid")
+region = Rect2(0, 0, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8w0pq"]
+atlas = ExtResource("6_etkid")
+region = Rect2(0, 17, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gl3hi"]
+atlas = ExtResource("6_etkid")
+region = Rect2(0, 34, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8eqij"]
+atlas = ExtResource("6_etkid")
+region = Rect2(0, 51, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7grbq"]
+atlas = ExtResource("6_etkid")
+region = Rect2(0, 68, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6vlu"]
+atlas = ExtResource("6_etkid")
+region = Rect2(0, 85, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gkh8"]
+atlas = ExtResource("6_etkid")
+region = Rect2(0, 102, 17, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pb018"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhtu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8w0pq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl3hi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8eqij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7grbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6vlu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0gkh8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2q88"]
+atlas = ExtResource("7_05uw3")
+region = Rect2(0, 0, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yspx7"]
+atlas = ExtResource("7_05uw3")
+region = Rect2(0, 21, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hudba"]
+atlas = ExtResource("7_05uw3")
+region = Rect2(0, 42, 21, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0fe6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2q88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yspx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hudba")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Card" type="Node2D" unique_id=292329637]
 scale = Vector2(1.5, 1.5)
@@ -54,6 +142,20 @@ theme_override_font_sizes/normal_font_size = 30
 text = "Tower card
 x fire rate
 {d} damage"
+
+[node name="CardTypeIcon" type="AnimatedSprite2D" parent="." unique_id=688742057]
+z_index = 1
+position = Vector2(35.000008, -55)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_pb018")
+frame = 1
+speed_scale = 0.0
+
+[node name="CardTypeBoarder" type="AnimatedSprite2D" parent="." unique_id=467629167]
+position = Vector2(35, -55)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_g0fe6")
+speed_scale = 0.0
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

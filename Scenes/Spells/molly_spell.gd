@@ -3,7 +3,6 @@ extends spell
 @onready var visual_time = $VisualTime
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var preview = $Sprite2D
-@onready var active_time = $ActiveTime
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
@@ -16,7 +15,7 @@ const DELETE_DELAY: float = 3.0
 
 func _process(delta: float) -> void:
 	
-	if active_time.time_left() == 0:
+	if active_time.time_left == 0:
 		queue_free()
 
 func set_preview_mode(is_preview: bool) -> void:

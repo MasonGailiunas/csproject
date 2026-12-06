@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://vaodn4u26myy"]
 
-[ext_resource type="Script" uid="uid://dy0eyddk65lwi" path="res://Scenes/Traps/wooden_stakes.gd" id="1_8kqlr"]
+[ext_resource type="Script" uid="uid://dy0eyddk65lwi" path="res://Scenes/Traps/spike_pit.gd" id="1_8kqlr"]
 [ext_resource type="Texture2D" uid="uid://d17wunva7cam3" path="res://images/Traps/Spikes.png" id="2_8kqlr"]
+
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p5yft"]
 radius = 7.0

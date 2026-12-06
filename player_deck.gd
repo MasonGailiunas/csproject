@@ -17,19 +17,21 @@ func _process(delta: float) -> void:
 	$Sprite2D2.rotation -= 0.02
 	
 func create_starting_deck():
-	for i in range(13):
+	for i in range(20):
 		var new_card_in = card_in_scene.instantiate() # instantiate doesn't fully add it
 		$"../CardManager".add_child(new_card_in) # Add here
 		new_card_in.type = "strike"
-		if (i < 3):
+		if (i <4):
 			new_card_in.type = "defend"
-		if (i > 6):
+		if (i >= 4 && i < 9):
 			new_card_in.type = "balista_card"
-		if (i == 10):
-			new_card_in.type = "sniper_card"
-		if (i == 11):
+		if (i >= 9 && i < 12):
+			new_card_in.type = "spike_pit_card"
+		if (i >= 12 && i < 14):
 			new_card_in.type = "draw2"
-		if (i == 12):
+		if (i >= 14 && i < 16):
+			new_card_in.type = "strengthen"
+		if (i == 16):
 			new_card_in.type = "molotov"
 		true_deck.insert(0, new_card_in)
 		
