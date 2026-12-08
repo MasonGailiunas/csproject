@@ -1,18 +1,14 @@
-[gd_scene format=3 uid="uid://byyjgkh6ximig"]
+[gd_scene format=4 uid="uid://vbdnktli7oxn"]
 
 [ext_resource type="Script" uid="uid://bosp7xw0bga4x" path="res://Scenes/Battle/battle.gd" id="1_rr57s"]
 [ext_resource type="Script" uid="uid://b2713gnah63my" path="res://gamecamera.gd" id="2_3pj7v"]
 [ext_resource type="PackedScene" uid="uid://copvf3tjhidqh" path="res://placement_manager.tscn" id="3_nq1qp"]
 [ext_resource type="PackedScene" uid="uid://borlwwgwhag74" path="res://map.tscn" id="4_4ho6i"]
 [ext_resource type="PackedScene" uid="uid://bhokacl60m47w" path="res://tower.tscn" id="5_7onyi"]
-[ext_resource type="PackedScene" uid="uid://de8dnr33ur4yr" path="res://Scenes/Battle/spawn_location.tscn" id="6_s531u"]
 [ext_resource type="PackedScene" uid="uid://dxsr3drsevq5p" path="res://Scenes/Battle/wave_manager.tscn" id="7_gb7ba"]
 [ext_resource type="Script" uid="uid://dtrcr6rjwutla" path="res://wave_1.gd" id="8_lnhp5"]
 [ext_resource type="Script" uid="uid://co45a6r3ouhmk" path="res://spawn_info_1.gd" id="9_7metm"]
-[ext_resource type="PackedScene" uid="uid://bsx8sc1ee8x2u" path="res://enemy_1.tscn" id="10_xj7rr"]
-[ext_resource type="PackedScene" uid="uid://bewo8ycegubfc" path="res://enemy_2.tscn" id="11_a81ok"]
-[ext_resource type="PackedScene" uid="uid://biyf16040syk5" path="res://enemy_4.tscn" id="12_0vflc"]
-[ext_resource type="PackedScene" uid="uid://bwr5bnofh2jqc" path="res://enemy_3.tscn" id="13_ln36g"]
+[ext_resource type="PackedScene" uid="uid://bsx8sc1ee8x2u" path="res://Enemies/enemy_red.tscn" id="10_xj7rr"]
 [ext_resource type="PackedScene" uid="uid://de8y41782xhva" path="res://testtower_1.tscn" id="14_hcqav"]
 [ext_resource type="PackedScene" uid="uid://cf4wk1aw6va6n" path="res://testtower_2.tscn" id="15_ofmnc"]
 [ext_resource type="AudioStream" uid="uid://bslqy7vxm5415" path="res://SoundStorage/Music/_GRIEF_ Full Song _ GD Music.ogg" id="16_4qdki"]
@@ -24,6 +20,12 @@
 [ext_resource type="PackedScene" uid="uid://bugt7s2716ss7" path="res://hud.tscn" id="22_uadag"]
 [ext_resource type="PackedScene" uid="uid://btija3dvfk45g" path="res://signal_bus.tscn" id="23_1ov4c"]
 
+[sub_resource type="Curve2D" id="Curve2D_fkeue"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 112, 158.5, 0, 0, 0, 0, 111, 115.5, 0, 0, 0, 0, 17.5, 110, 0, 0, 0, 0, 17.5, 84, 0, 0, 0, 0, 45.5, 78.5, 0, 0, 0, 0, 48.5, 51, 0, 0, 0, 0, -13, 46.5, 0, 0, 0, 0, -14, 13.5)
+}
+point_count = 8
+
 [sub_resource type="Resource" id="Resource_xxu1y"]
 script = ExtResource("9_7metm")
 enemy_scene = ExtResource("10_xj7rr")
@@ -33,100 +35,6 @@ metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 [sub_resource type="Resource" id="Resource_yds2a"]
 script = ExtResource("8_lnhp5")
 enemy_compositions = Array[ExtResource("9_7metm")]([SubResource("Resource_xxu1y")])
-metadata/_custom_type_script = "uid://dtrcr6rjwutla"
-
-[sub_resource type="Resource" id="Resource_11rds"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("10_xj7rr")
-count = 10
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_xx4v1"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("11_a81ok")
-count = 10
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_rcd83"]
-script = ExtResource("8_lnhp5")
-wave_name = "Wave 2"
-enemy_compositions = Array[ExtResource("9_7metm")]([SubResource("Resource_11rds"), SubResource("Resource_xx4v1")])
-spawn_delay = 1.0
-metadata/_custom_type_script = "uid://dtrcr6rjwutla"
-
-[sub_resource type="Resource" id="Resource_84h6i"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("10_xj7rr")
-count = 10
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_move0"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("11_a81ok")
-count = 20
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_kuv1p"]
-script = ExtResource("8_lnhp5")
-wave_name = "Wave 3"
-enemy_compositions = Array[ExtResource("9_7metm")]([SubResource("Resource_84h6i"), SubResource("Resource_move0")])
-spawn_delay = 0.5
-metadata/_custom_type_script = "uid://dtrcr6rjwutla"
-
-[sub_resource type="Resource" id="Resource_i44lj"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("10_xj7rr")
-count = 5
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_pcxeh"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("11_a81ok")
-count = 5
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_82moc"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("12_0vflc")
-count = 5
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_fboss"]
-script = ExtResource("8_lnhp5")
-wave_name = "Wave 4"
-enemy_compositions = Array[ExtResource("9_7metm")]([SubResource("Resource_i44lj"), SubResource("Resource_pcxeh"), SubResource("Resource_82moc")])
-spawn_delay = 1.0
-metadata/_custom_type_script = "uid://dtrcr6rjwutla"
-
-[sub_resource type="Resource" id="Resource_sghwu"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("10_xj7rr")
-count = 10
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_4kill"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("11_a81ok")
-count = 10
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_xotwp"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("12_0vflc")
-count = 3
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_1oklu"]
-script = ExtResource("9_7metm")
-enemy_scene = ExtResource("13_ln36g")
-count = 1
-metadata/_custom_type_script = "uid://co45a6r3ouhmk"
-
-[sub_resource type="Resource" id="Resource_nti3y"]
-script = ExtResource("8_lnhp5")
-wave_name = "Wave 5"
-enemy_compositions = Array[ExtResource("9_7metm")]([SubResource("Resource_sghwu"), SubResource("Resource_4kill"), SubResource("Resource_xotwp"), SubResource("Resource_1oklu")])
-spawn_delay = 0.5
 metadata/_custom_type_script = "uid://dtrcr6rjwutla"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4fid7"]
@@ -478,21 +386,22 @@ tile_map_layer = NodePath("TileMapLayer")
 
 [node name="TileMapLayer" parent="PlacementManager" unique_id=95948562 instance=ExtResource("4_4ho6i")]
 position = Vector2(960, 540)
+tile_map_data = PackedByteArray("AAD8//3/AAACAAEAAAD8/wIAAAACAAEAAAD8/wMAAAACAAEAAAD9//3/AAAAAAEAAAD9/wIAAAACAAEAAAD9/wMAAAAAAAEAAAD+//3/AAABAAEAAAD+//7/AAABAAIAAAD+/wIAAAACAAEAAAD+/wMAAAABAAEAAAD///3/AAACAAEAAAD///7/AAACAAIAAAD//wIAAAACAAEAAAD//wMAAAACAAEAAAAAAP3/AAAAAAEAAAAAAP7/AAAAAAIAAAAAAP//AAAAAAAAAAAAAAAAAAACAAEAAAAAAAEAAQAHAAIAAAAAAAIAAQACAAIAAAAAAAMAAQACAAMAAAABAP3/AAABAAEAAAABAP7/AAABAAIAAAABAP//AAABAAAAAAABAAAAAAABAAEAAAABAAEAAQADAAIAAAABAAIAAQADAAMAAAABAAMAAQAGAAIAAAACAP3/AAACAAEAAAACAP7/AAACAAIAAAACAP//AAACAAAAAAACAAAAAAACAAEAAAACAAEAAAACAAIAAAACAAIAAAACAAAAAAADAP3/AAAAAAEAAAADAP7/AAAAAAIAAAADAP//AgAAAAAAAAADAAAAAgAAAAEAAAADAAEAAgAAAAIAAAADAAIAAAAAAAAAAAADAAMAAQADAAIAAAAEAP3/AAABAAEAAAAEAP7/AAABAAIAAAAEAP//AgABAAAAAAAEAAIAAAABAAAAAAAEAAMAAAABAAEAAAD6//z/AAACAAEAAAD6//3/AAACAAEAAAD6/wIAAAAAAAAAAAD6/wMAAAAAAAEAAAD7//z/AAABAAAAAAD7//3/AAABAAEAAAD7/wIAAAABAAAAAAD7/wMAAAABAAEAAAD8//z/AAACAAAAAAD9//z/AAAAAAAAAAD+//z/AAABAAAAAAD///z/AAACAAAAAAAAAPz/AAAAAAAAAAABAPz/AAABAAAAAAACAPz/AAACAAAAAAADAPz/AAAAAAAAAAAEAPz/AAABAAAAAAAFAPz/AAACAAAAAAAFAP3/AAACAAEAAAAFAP7/AAACAAIAAAAFAP//AgACAAAAAAAFAAAAAgACAAEAAAAFAAEAAgACAAIAAAAFAAIAAAACAAAAAAAFAAMAAAACAAEAAAD4//v/AAABAAIAAAD4//z/AAACAAEAAAD4//3/AAABAAEAAAD4//7/AAABAAIAAAD4/wIAAAABAAAAAAD4/wMAAAABAAEAAAD5//v/AAACAAIAAAD5//z/AAACAAEAAAD5//3/AAACAAEAAAD5//7/AAACAAIAAAD5/wIAAAACAAAAAAD5/wMAAAACAAEAAAD6//v/AAAAAAIAAAD6/wQAAAAAAAIAAAD7//v/AAABAAIAAAD8//v/AAACAAIAAAD9//v/AAAAAAIAAAD+//v/AAABAAIAAAD///v/AAACAAIAAAD//wQAAAACAAIAAAAAAPv/AAAAAAIAAAAAAAQAAAAAAAIAAAABAPv/AAABAAIAAAABAAQAAAABAAIAAAACAPv/AAACAAIAAAACAAQAAAACAAIAAAADAPv/AAAAAAIAAAADAAQAAQAHAAMAAAAEAPv/AAABAAIAAAAEAAQAAAABAAIAAAAFAPv/AAACAAIAAAAFAAQAAAACAAIAAAAGAPv/AAAAAAIAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAEAAAAGAP7/AAAAAAIAAAAGAP//AAAAAAAAAAAGAAAAAAAAAAEAAAAGAAEAAAAAAAIAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAEAAAAGAAQAAAAAAAIAAAAHAPv/AAABAAIAAAAHAPz/AAABAAAAAAAHAP3/AAABAAEAAAAHAP7/AAABAAIAAAAHAP//AAABAAAAAAAHAAAAAAABAAEAAAAHAAEAAAABAAIAAAAHAAIAAAABAAAAAAAHAAMAAAABAAEAAAAHAAQAAAABAAIAAAD3//v/AAAAAAIAAAD3//z/AAACAAEAAAD3//3/AAAAAAEAAAD3//7/AAAAAAIAAAD3/wIAAAAAAAAAAAD3/wMAAAAAAAEAAAD3/wQAAAAAAAIAAAAIAPv/AAACAAIAAAAIAPz/AAACAAAAAAAIAP3/AAACAAEAAAAIAP7/AAACAAIAAAAIAP//AAACAAAAAAAIAAAAAAACAAEAAAAIAAEAAAACAAIAAAAIAAIAAAACAAAAAAAIAAMAAAACAAEAAAAIAAQAAAACAAIAAAD5/wQAAAACAAIAAAD4/wQAAAABAAIAAAD7/wQAAAABAAIAAAD8/wQAAAACAAIAAAD9/wQAAAAAAAIAAAD+/wQAAAABAAIAAAACAAMAAQAGAAIAAAAEAAEAAgABAAIAAAD6//7/AAACAAEAAAD7//7/AAAAAAAAAAD8//7/AAAAAAAAAAD9//7/AAAAAAAAAAAEAAAAAgABAAEAAAD3////AAAAAAAAAAD3/wAAAAAAAAEAAAD3/wEAAAAAAAAAAAD4////AAABAAAAAAD4/wAAAAABAAEAAAD4/wEAAAAAAAAAAAD5////AAACAAAAAAD5/wAAAAACAAEAAAD5/wEAAAACAAEAAAD6////AAACAAEAAAD6/wAAAAACAAEAAAD6/wEAAAACAAEAAAD7////AAABAAAAAAD7/wAAAAABAAEAAAD7/wEAAAACAAEAAAD8////AAACAAAAAAD8/wAAAAACAAEAAAD8/wEAAAACAAEAAAD9////AAAAAAAAAAD9/wAAAAAAAAEAAAD9/wEAAAAAAAIAAAD+////AAAAAAAAAAD+/wAAAAABAAEAAAD+/wEAAAABAAIAAAD/////AAAAAAAAAAD//wAAAQAHAAMAAAD//wEAAQACAAMAAAA=")
+
+[node name="Path2D" parent="PlacementManager/TileMapLayer" index="0" unique_id=1567271272]
+curve = SubResource("Curve2D_fkeue")
 
 [node name="MainTower" parent="." unique_id=235311839 instance=ExtResource("5_7onyi")]
-position = Vector2(960, 540)
+position = Vector2(928, 540)
 damage = 3
 
 [node name="maintowerhealth" parent="MainTower" index="2" unique_id=758356106]
 tower_health = 100.0
 
-[node name="SPAWN_LOCATION" parent="." unique_id=154697959 instance=ExtResource("6_s531u")]
-position = Vector2(415, 637)
-
 [node name="WaveManager" parent="." unique_id=1779233385 node_paths=PackedStringArray("path_node") instance=ExtResource("7_gb7ba")]
 visible = false
 position = Vector2(-796, -306)
-waves = Array[ExtResource("8_lnhp5")]([SubResource("Resource_yds2a"), SubResource("Resource_rcd83"), SubResource("Resource_kuv1p"), SubResource("Resource_fboss"), SubResource("Resource_nti3y")])
+waves = Array[ExtResource("8_lnhp5")]([SubResource("Resource_yds2a")])
 path_node = NodePath("../PlacementManager/TileMapLayer/Path2D")
 
 [node name="testtower1" parent="." unique_id=13791481 instance=ExtResource("14_hcqav")]
