@@ -52,8 +52,6 @@ func start_wave(index: int) -> void:
 func spawn_enemy(enemy_scene: PackedScene) -> void:
 	if path_node == null:
 		path_node = get_parent().find_child("*Path2D*", true, false) as Path2D
-		if path_node == null:
-			path_node = get_parent().find_child("*SPAWN_LOCATION*", true, false) as Path2D
 
 	if not enemy_scene or not path_node:
 		return
