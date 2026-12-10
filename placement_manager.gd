@@ -128,6 +128,11 @@ func finalize_spell_placement(grid_pos: Vector2i):
 	current_preview = null
 	return tower
 	
+func remove_structure(structure: Area2D):
+	var index = structures_placed.find(structure)
+	occupied_tiles.remove_at(index)
+	structures_placed.remove_at(index)
+	
 
 func cancel_placement() -> void:
 	current_preview.queue_free()
