@@ -20,3 +20,5 @@ signal battle_reward_exited
 signal smith_exited
 
 signal game_over_exited
+
+signal main_menu_exited

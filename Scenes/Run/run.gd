@@ -17,6 +17,7 @@ const TREASURE_SCENE := preload("res://Scenes/Treasure/treasure.tscn")
 const REWARD_SCENE := preload("res://Scenes/Rewards/rewards.tscn")
 const OCCURRENCE_SCENE := preload("res://Scenes/Occurrence/occurrence.tscn")
 const SMITH_SCENE := preload("res://Scenes/Smith/smith.tscn")
+const MAIN_MENU := preload("res://Scenes/Main Menu/main_menu.tscn")
 
 @onready var current_view: Node = $CurrentView
 @onready var map: Map = $Map
@@ -30,7 +31,9 @@ const SMITH_SCENE := preload("res://Scenes/Smith/smith.tscn")
 @onready var smith_button: Node = %SmithButton
 
 func _ready() -> void:
+	_change_view(MAIN_MENU)
 	_start_run()
+	
 
 func _start_run() -> void:
 	_setup_event_connections()
@@ -76,6 +79,7 @@ func _setup_event_connections() -> void:
 	Events.treasure_exited.connect(_return_to_map)
 	Events.occurrence_exited.connect(_return_to_map)
 	Events.smith_exited.connect(_return_to_map)
+	Events.main_menu_exited.connect(_return_to_map)
 
 	battle_button.pressed.connect(func(): _change_view(load("res://Scenes/Battles/battle" + str(Global.battle_num) + ".tscn")))
 	campfire_button.pressed.connect(_change_view.bind(CAMPFIRE_SCENE))
