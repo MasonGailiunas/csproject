@@ -6,7 +6,7 @@ extends Node2D
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var deck: Node2D = $"../CardScene/PlayerDeck"
 
-const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn") #change to you win screen or whatever
+const REWARD_SCENE := preload("res://Scenes/Rewards/rewards.tscn") #change to you win screen or whatever
 const map := preload("res://Scenes/Run/run.tscn")
 
 var current_wave_index: int = -1
@@ -29,6 +29,8 @@ func start_wave(index: int) -> void:
 	print("WAVE STARTED")
 	if index >= waves.size():
 		print("All waves completed! Victory!")
+		var instance = REWARD_SCENE.instantiate()
+		get_tree().current_scene.add_child(instance)
 		Events.battle_won.emit()
 		Global.battle_num += 1
 		return

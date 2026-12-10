@@ -10,7 +10,7 @@ extends Node
 #const BATTLE_SCENE_6 := preload("res://Scenes/Battles/battle6.tscn")
 
 #others
-const BATTLE_REWARD_SCENE := preload("res://Scenes/Campfire/campfire.tscn")
+#const BATTLE_REWARD_SCENE := preload("res://Scenes/Campfire/campfire.tscn")
 const CAMPFIRE_SCENE := preload("res://Scenes/Campfire/campfire.tscn")
 const SHOP_SCENE := preload("res://Scenes/Shop/shop.tscn")
 const TREASURE_SCENE := preload("res://Scenes/Treasure/treasure.tscn")
@@ -70,7 +70,7 @@ func _return_to_map() -> void:
 
 
 func _setup_event_connections() -> void:
-	Events.battle_won.connect(_change_view.bind(BATTLE_REWARD_SCENE))
+	#Events.battle_won.connect(_change_view.bind(BATTLE_REWARD_SCENE))
 	Events.battle_reward_exited.connect(_return_to_map)
 	Events.campfire_exited.connect(_return_to_map)
 	Events.map_exited.connect(_on_map_exited)
