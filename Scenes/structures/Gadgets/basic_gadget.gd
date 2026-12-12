@@ -1,23 +1,18 @@
-extends Area2D
+extends structure
 class_name gadget
 
-@export var is_placed: bool = false
-@export var damage : int
-@export var active: bool
-
-var mods = []
-
 func _ready() -> void:
+	super._ready()
 	add_to_group("gadgets")
 
 func _process(_delta: float) -> void:
-	pass
+	super._process(_delta)
 	
 func set_preview_mode(is_preview: bool) -> void:
-	pass
+	super.set_preview_mode(is_preview)
 
 func set_range_circle_visibility(is_visible: bool) -> void:
-	pass
+	super.set_range_circle_visibility(is_visible)
 
 func is_valid_spot() -> bool:
 	var areas = get_overlapping_areas()
@@ -32,6 +27,9 @@ func is_valid_spot() -> bool:
 		return false
 	return true
 
+func remove():
+	super.remove()
+	
 func can_activate() -> bool:
 	return true
 

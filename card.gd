@@ -74,6 +74,8 @@ func play_card():
 	var card_manager_ref = get_parent().get_parent()
 	card_manager_ref.get_card_return_box().hide()
 	card_manager_ref.get_hand().discard_card(self)
+	if draw_add > 0:
+		card_manager_ref.get_deck().draw_cards(draw_add)
 	set_interactibility(1)
 	card_manager_ref.get_hand().update_hand_position()
 	card_manager_ref.get_main_tower().energy -= cost

@@ -1,20 +1,17 @@
-extends Area2D
+extends structure
 
 @export var projectile_scene: PackedScene = preload("res://basicbullet.tscn")
-@export var is_placed: bool = false
 @export var range_circle: Sprite2D
 @export var range_area: Area2D
 @export var shoot_timer: Timer
-@export var damage : int
 @export var predicts_movement: bool = false
-
-var mods = []
 
 var current_target: Node2D = null
 var last_target_position: Vector2 = Vector2.ZERO
 var estimated_target_velocity: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
+	super._ready()
 	add_to_group("towers")
 	range_circle.apply_scale(Vector2(2,2))
 	range_circle.modulate.a = 0.5
@@ -22,6 +19,7 @@ func _ready() -> void:
 		shoot_timer.timeout.connect(_on_timer_timeout)
 
 func set_preview_mode(is_preview: bool) -> void:
+	super.set_preview_mode(is_preview)
 	is_placed = !is_preview
 	if is_preview:
 		range_circle.show()
@@ -51,6 +49,7 @@ func _check_initial_overlap() -> void:
 			break
 
 func set_range_circle_visibility(is_visible: bool) -> void:
+	super.set_range_circle_visibility(is_visible)
 	if is_visible:
 		range_circle.show()
 	else:
@@ -69,7 +68,11 @@ func is_valid_spot() -> bool:
 		return false
 	return true
 
+func remove():
+	super.remove()
+	
 func _process(delta: float) -> void:
+	super._process(delta)
 	if not is_placed:
 		return
 		
