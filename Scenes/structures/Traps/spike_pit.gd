@@ -17,6 +17,9 @@ func set_range_circle_visibility(is_visible: bool) -> void:
 func is_valid_spot() -> bool:
 	return super.is_valid_spot()
 
+func remove():
+	super.remove()
+	
 func can_trigger(enemy: Node2D) -> bool:
 	return super.can_trigger(enemy)
 
@@ -28,7 +31,7 @@ func on_trigger(body: Node2D):
 	durability -= 1
 	super.on_trigger(body)
 	if durability <= 0:
-		queue_free()
+		remove()
 	anim.frame += 1
 
 func _on_body_entered(body: Node2D) -> void:

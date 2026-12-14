@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cm0r05dmmfbm4"]
+
+[ext_resource type="Script" uid="uid://dod6d5ghklqkb" path="res://menu_manager.gd" id="1_t3ngx"]
+[ext_resource type="Script" uid="uid://h4cyvxegyv8p" path="res://true_deck_menu.gd" id="2_kt1dn"]
+
+[node name="MenuManager" type="Node2D" unique_id=259528105]
+script = ExtResource("1_t3ngx")
+
+[node name="TrueDeckMenu" type="Node2D" parent="." unique_id=1136169068]
+script = ExtResource("2_kt1dn")
+
+[node name="TrueDeckPopupMenu" type="PopupMenu" parent="TrueDeckMenu" unique_id=277056325]
+oversampling_override = 1.0
+visible = true

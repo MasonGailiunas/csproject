@@ -8,17 +8,20 @@ func _ready() -> void:
 	super._ready()
 
 func _process(_delta: float) -> void:
-	pass
+	super._process(_delta)
 	
 func set_preview_mode(is_preview: bool) -> void:
-	pass
+	super.set_preview_mode(is_preview)
 
 func set_range_circle_visibility(is_visible: bool) -> void:
-	pass
+	super.set_range_circle_visibility(is_visible)
 
 func is_valid_spot() -> bool:
 	return super.is_valid_spot()
 
+func remove():
+	super.remove()
+	
 func can_activate() -> bool:
 	return energy > 0
 
@@ -31,7 +34,7 @@ func on_activate():
 	print(get_parent().get_main_tower().energy)
 	energy = 0
 	#explosion animation
-	queue_free()
+	remove()
 	
 func add_energy():
 	energy += 2

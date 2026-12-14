@@ -1,9 +1,14 @@
-extends gadget
-var status_effects: Array[int] = []
+extends Area2D
+class_name structure
+
+@export var is_placed: bool = false
+@export var damage : int
+@export var active: bool
+
+var mods = []
 
 func _ready() -> void:
-	status_effects.resize(10)
-	super._ready()
+	add_to_group("structures")
 
 func _process(_delta: float) -> void:
 	pass
@@ -15,14 +20,8 @@ func set_range_circle_visibility(is_visible: bool) -> void:
 	pass
 
 func is_valid_spot() -> bool:
-	return super.is_valid_spot()
-
-func can_activate() -> bool:
 	return true
 
-func activate():
-	active = true
-	on_activate()
-	
-func on_activate():
-	pass
+func remove():
+	get_parent().remove_structure(self)
+	queue_free()
