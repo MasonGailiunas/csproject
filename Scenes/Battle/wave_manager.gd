@@ -45,11 +45,12 @@ func start_wave(index: int) -> void:
 				enemy_spawn_queue.append(spawn_info.enemy_scene)
 	
 	enemy_spawn_queue.shuffle()
-	
-	spawn_timer.wait_time = current_wave.spawn_delay
+	spawn_timer.wait_time = randi_range(0.25,1.5)
 	spawn_timer.start()
 
 func spawn_enemy(enemy_scene: PackedScene) -> void:
+	
+	var current_wave = waves[current_wave_index]
 	if path_node == null:
 		path_node = get_parent().find_child("*Path2D*", true, false) as Path2D
 
@@ -61,6 +62,9 @@ func spawn_enemy(enemy_scene: PackedScene) -> void:
 	
 	path_node.add_child(enemy_instance)
 	active_enemies += 1
+	
+	
+	spawn_timer.wait_time = randi_range(0.25,1.5)
 	
 	if enemy_instance.has_signal("tree_exited"):
 		enemy_instance.tree_exited.connect(_on_enemy_defeated)

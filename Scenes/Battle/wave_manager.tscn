@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dxsr3drsevq5p"]
 
 [ext_resource type="Script" uid="uid://dseuq7lnr7hkv" path="res://Scenes/Battle/wave_manager.gd" id="1_6x8f1"]
-[ext_resource type="PackedScene" uid="uid://de8dnr33ur4yr" path="res://Scenes/Battle/spawn_location.tscn" id="2_51qnr"]
 [ext_resource type="Script" uid="uid://dtrcr6rjwutla" path="res://wave_1.gd" id="2_j7jtk"]
 [ext_resource type="Script" uid="uid://co45a6r3ouhmk" path="res://spawn_info_1.gd" id="3_mgtd4"]
 
@@ -14,5 +13,3 @@ script = ExtResource("1_6x8f1")
 waves = Array[ExtResource("2_j7jtk")]([SubResource("Resource_j7jtk")])
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1373711698]
-
-[node name="spawn_location" parent="." unique_id=154697959 instance=ExtResource("2_51qnr")]
