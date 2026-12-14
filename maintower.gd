@@ -27,7 +27,7 @@
 extends Node2D
 
 const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn")
-
+const REWARD_SCENE := preload("res://Scenes/Rewards/rewards.tscn")
 @export var tower_health: float
 @onready var lost: bool = false
 
@@ -35,11 +35,13 @@ var defend: float = 0
 @onready var energy: int = 10
 
 func _ready() -> void:
-	pass 
+	Events.battle_won.connect(_on_battle_won)
 
+func _on_battle_won() -> void:
+	get_tree().change_scene_to_packed.call_deferred(REWARD_SCENE)
+	
 func _process(delta: float) -> void:
 	pass
-
 func takedamage(damage: float) -> void:
 	if lost: 
 		return
