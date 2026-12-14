@@ -32,18 +32,18 @@ const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn")
 @onready var lost: bool = false
 
 var defend: float = 0
-@onready var energy: int = 10
+var energy: int = 10
 
 func _ready() -> void:
-	pass 
+	pass
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func takedamage(damage: float) -> void:
-	if lost: 
+	if lost:
 		return
-		
+
 	if defend <= 0:
 		tower_health -= damage
 		print("TOWER HEALTH: " + str(tower_health))
@@ -55,9 +55,9 @@ func takedamage(damage: float) -> void:
 			tower_health += defend
 			print("TOWER HEALTH: " + str(tower_health) + " HEALTH")
 			defend = 0
-	
+
 	if tower_health <= 0:
 		lost = true
-		AudioManager.play("BigBoom") 
+		AudioManager.play("BigBoom")
 		print("YOU LOSE!")
 		get_tree().change_scene_to_packed(GAME_OVER_SCENE)

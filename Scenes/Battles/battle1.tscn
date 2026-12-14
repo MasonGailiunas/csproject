@@ -548,7 +548,8 @@ centered = false
 
 [node name="CardScene" parent="." unique_id=261090848 instance=ExtResource("21_2ypj8")]
 
-[node name="HUD" parent="." unique_id=1452024976 instance=ExtResource("22_wmeax")]
+[node name="HUD" parent="." unique_id=1452024976 node_paths=PackedStringArray("tower") instance=ExtResource("22_wmeax")]
+tower = NodePath("../MainTower")
 
 [node name="SignalBus" parent="." unique_id=1498456489 instance=ExtResource("23_aqt2v")]
 
