@@ -38,7 +38,7 @@ func create_starting_deck():
 func create_instanced_deck():
 	instance_deck.clear()
 	for i in true_deck:
-		var instance_card = i.instance_card()
+		var instance_card = i.instance_card($"../CardManager")
 		instance_card.set_interactibility(1)
 		instance_deck.insert(0,instance_card)
 	instance_deck.shuffle()

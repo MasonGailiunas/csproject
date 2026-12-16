@@ -1,9 +1,10 @@
 extends Node2D
 
 
-@onready var true_deck = $TrueDeckPopupMenu
+@onready var pm: PopupMenu = $TrueDeckPopupMenu
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#for i in get_parent().visual_deck:
 	pass # Replace with function body.
 
 
@@ -13,4 +14,4 @@ func _process(delta: float) -> void:
 
 func open_true_deck():
 	var viewport = get_viewport().size
-	true_deck.popup(get_viewport_rect())
+	pm.popup(get_viewport_rect())

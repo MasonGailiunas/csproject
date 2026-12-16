@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://depkrnchjdpwu"]
 
 [ext_resource type="Script" uid="uid://c82ifmw4o7uge" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://drcepty0njy1a" path="res://card_scene.tscn" id="2_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://ckx888amj3jmr" path="res://true_deck.tscn" id="3_hqtel"]
 
 [node name="Player" type="Node" unique_id=1480947094]
 script = ExtResource("1_4flbx")
+
+[node name="CardScene" parent="." unique_id=261090848 instance=ExtResource("2_i3pqv")]
+
+[node name="TrueDeck" parent="." unique_id=1892596376 instance=ExtResource("3_hqtel")]

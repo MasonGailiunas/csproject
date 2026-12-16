@@ -4,6 +4,7 @@ const COLLISION_MASK = 2
 const CARD_IN_SCENE_PATH = "res://card_in.tscn"
 var card_in_scene = preload(CARD_IN_SCENE_PATH)
 var true_deck =[]
+var visual_deck = []
 var window_open
 
 func _ready() -> void:
@@ -31,6 +32,10 @@ func create_starting_deck():
 		if (i == 16):
 			new_card_in.type = "molotov"
 		true_deck.insert(0, new_card_in)
+
+func create_visual_deck():
+	for i in true_deck:
+		visual_deck.insert(0, i.instance_card(self))
 
 func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -63,3 +68,6 @@ func filter_raycast_for_target(list, target):
 	for i in removes:
 		list.erase(i)
 	return list
+
+func get_card_scene():
+	return $"../CardScene"
