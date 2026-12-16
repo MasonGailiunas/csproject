@@ -69,6 +69,7 @@ grow_vertical = 2
 theme_override_constants/separation = 60
 
 [node name="Continue_Button" type="Button" parent="VBoxContainer" unique_id=296502719]
+visible = false
 layout_mode = 2
 text = "CONTINUE"
 

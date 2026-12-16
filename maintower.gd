@@ -38,7 +38,8 @@ func _ready() -> void:
 	Events.battle_won.connect(_on_battle_won)
 
 func _on_battle_won() -> void:
-	get_tree().change_scene_to_packed.call_deferred(REWARD_SCENE)
+	var instance = REWARD_SCENE.instantiate()
+	add_child(instance)
 	
 func _process(delta: float) -> void:
 	pass
@@ -62,4 +63,5 @@ func takedamage(damage: float) -> void:
 		lost = true
 		AudioManager.play("BigBoom") 
 		print("YOU LOSE!")
-		get_tree().change_scene_to_packed(GAME_OVER_SCENE)
+		var instance = GAME_OVER_SCENE.instantiate()
+		add_child(instance)

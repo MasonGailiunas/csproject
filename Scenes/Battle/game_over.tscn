@@ -14,22 +14,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ildl3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1005586918]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -721.5
+[node name="Label" type="Label" parent="." unique_id=423582257]
+layout_mode = 0
+offset_left = -812.0
 offset_top = -228.5
-offset_right = 721.5
-offset_bottom = 228.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=423582257]
-layout_mode = 2
+offset_right = 812.0
+offset_bottom = 166.5
 theme = ExtResource("2_8i2wx")
 theme_override_colors/font_color = Color(0.98526865, 0.09726728, 3.85046e-07, 1)
 theme_override_font_sizes/font_size = 328
@@ -37,10 +27,35 @@ text = "GAME OVER"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=416098685]
-layout_mode = 2
+[node name="Button" type="Button" parent="." unique_id=416098685]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = 167.0
+offset_right = 406.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("2_8i2wx")
 text = "GO BACK
 "
 
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1005586918]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -721.0
+offset_top = -479.0
+offset_right = 722.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

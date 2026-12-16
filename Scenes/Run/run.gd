@@ -80,6 +80,7 @@ func _setup_event_connections() -> void:
 	Events.occurrence_exited.connect(_return_to_map)
 	Events.smith_exited.connect(_return_to_map)
 	Events.main_menu_exited.connect(_return_to_map)
+	Events.game_over_exited.connect(_change_view.bind(MAIN_MENU))
 
 	battle_button.pressed.connect(func(): _change_view(load("res://Scenes/Battles/battle" + str(Global.battle_num) + ".tscn")))
 	campfire_button.pressed.connect(_change_view.bind(CAMPFIRE_SCENE))
