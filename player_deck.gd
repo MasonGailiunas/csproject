@@ -21,7 +21,7 @@ func create_starting_deck():
 		var new_card_in = card_in_scene.instantiate() # instantiate doesn't fully add it
 		$"../CardManager".add_child(new_card_in) # Add here
 		new_card_in.type = "strike"
-		if (i <4):
+		if (i < 4):
 			new_card_in.type = "defend"
 		if (i >= 4 && i < 9):
 			new_card_in.type = "balista_card"
@@ -32,7 +32,7 @@ func create_starting_deck():
 		if (i >= 14 && i < 16):
 			new_card_in.type = "strengthen"
 		if (i == 16):
-			new_card_in.type = "molotov"
+			new_card_in.type = "sniper_card"
 		true_deck.insert(0, new_card_in)
 		
 func create_instanced_deck():
