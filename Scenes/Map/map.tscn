@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://11ma0lr2xe2v" path="res://Scenes/Map/map.gd" id="1_ci6au"]
 [ext_resource type="Script" uid="uid://cvjxhq02nnygl" path="res://Scenes/Map/map_generator.gd" id="3_03x5g"]
+[ext_resource type="PackedScene" uid="uid://ckx888amj3jmr" path="res://true_deck.tscn" id="3_pvgv4"]
 
 [sub_resource type="Gradient" id="Gradient_jolfa"]
 offsets = PackedFloat32Array(0, 0.52719665, 1)
@@ -38,3 +39,6 @@ grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 texture = SubResource("GradientTexture1D_qdocg")
+
+[node name="TrueDeck" parent="." unique_id=1892596376 instance=ExtResource("3_pvgv4")]
+position = Vector2(1860, 33)

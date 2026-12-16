@@ -5,8 +5,7 @@ extends Node2D
 
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var deck: Node2D = $"../CardScene/PlayerDeck"
-
-const GAME_OVER_SCENE := preload("res://Scenes/Battle/game_over.tscn") #change to you win screen or whatever
+ #change to you win screen or whatever
 const map := preload("res://Scenes/Run/run.tscn")
 
 var current_wave_index: int = -1
@@ -29,6 +28,8 @@ func start_wave(index: int) -> void:
 	print("WAVE STARTED")
 	if index >= waves.size():
 		print("All waves completed! Victory!")
+		#var instance = REWARD_SCENE.instantiate()
+		#get_tree().current_scene.add_child(instance)
 		Events.battle_won.emit()
 		Global.battle_num += 1
 		return
@@ -45,11 +46,12 @@ func start_wave(index: int) -> void:
 				enemy_spawn_queue.append(spawn_info.enemy_scene)
 	
 	enemy_spawn_queue.shuffle()
-	
-	spawn_timer.wait_time = current_wave.spawn_delay
+	spawn_timer.wait_time = randi_range(0.25,1.5)
 	spawn_timer.start()
 
 func spawn_enemy(enemy_scene: PackedScene) -> void:
+	
+	var current_wave = waves[current_wave_index]
 	if path_node == null:
 		path_node = get_parent().find_child("*Path2D*", true, false) as Path2D
 
@@ -61,6 +63,9 @@ func spawn_enemy(enemy_scene: PackedScene) -> void:
 	
 	path_node.add_child(enemy_instance)
 	active_enemies += 1
+	
+	
+	spawn_timer.wait_time = randi_range(0.25,1.5)
 	
 	if enemy_instance.has_signal("tree_exited"):
 		enemy_instance.tree_exited.connect(_on_enemy_defeated)

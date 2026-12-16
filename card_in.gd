@@ -15,7 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func instance_card():
+func instance_card(parent):
 	var new_card = load("res://Scenes/CardScenes/" + type + ".tscn").instantiate() # instantiate doesn't fully add it
-	add_child(new_card) # Add here
+	parent.add_child(new_card) # Add here
 	return new_card
