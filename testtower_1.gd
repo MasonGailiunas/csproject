@@ -37,6 +37,9 @@ func assign_target(new_target: Node2D) -> void:
 	else:
 		estimated_target_velocity = Vector2.ZERO
 
+func _is_target_in_range() -> bool:
+	return is_instance_valid(current_target) and range_area.overlaps_body(current_target)
+
 func _check_initial_overlap() -> void:
 	if not is_placed:
 		return
@@ -76,7 +79,7 @@ func _process(delta: float) -> void:
 	if not is_placed:
 		return
 		
-	if is_instance_valid(current_target):
+	if _is_target_in_range():
 		$Sprite2D.look_at(current_target.global_position)
 		
 		if delta > 0:
@@ -87,7 +90,7 @@ func _process(delta: float) -> void:
 		find_next_target()
 
 func try_shoot() -> void:
-	if not is_instance_valid(current_target):
+	if not _is_target_in_range():
 		return
 		
 	if shoot_timer.is_stopped():
@@ -95,7 +98,7 @@ func try_shoot() -> void:
 		shoot_timer.start()
 
 func shoot_projectile() -> void:
-	if not is_instance_valid(current_target):
+	if not _is_target_in_range():
 		return
 		
 	var bullet = projectile_scene.instantiate() as Area2D
@@ -115,12 +118,18 @@ func shoot_projectile() -> void:
 		var b = 2.0 * to_target.dot(target_vel)
 		var c = to_target.dot(to_target)
 		
-		var discriminant = (b * b) - (4.0 * a * c)
-		if discriminant >= 0:
-			var t = (-b - sqrt(discriminant)) / (2.0 * a)
-			if t > 0:
-				var intercept_pos = target_pos + (target_vel * t)
-				shoot_direction = (intercept_pos - self.global_position).normalized()
+		var t = -1.0
+		if abs(a) > 0.0001:
+			var discriminant = (b * b) - (4.0 * a * c)
+			if discriminant >= 0:
+				t = (-b - sqrt(discriminant)) / (2.0 * a)
+		elif abs(b) > 0.0001:
+			# Bullet and target speeds match, so the equation is linear
+			t = -c / b
+		
+		if t > 0:
+			var intercept_pos = target_pos + (target_vel * t)
+			shoot_direction = (intercept_pos - self.global_position).normalized()
 
 	if "direction" in bullet:
 		bullet.direction = shoot_direction
@@ -129,7 +138,7 @@ func _on_timer_timeout() -> void:
 	if not is_placed:
 		return
 		
-	if is_instance_valid(current_target):
+	if _is_target_in_range():
 		shoot_projectile()
 		shoot_timer.start()
 	else:

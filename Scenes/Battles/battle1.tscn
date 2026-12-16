@@ -8,10 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dxsr3drsevq5p" path="res://Scenes/Battle/wave_manager.tscn" id="7_hkmwo"]
 [ext_resource type="Script" uid="uid://dtrcr6rjwutla" path="res://wave_1.gd" id="8_lm0xg"]
 [ext_resource type="Script" uid="uid://co45a6r3ouhmk" path="res://spawn_info_1.gd" id="9_ixcej"]
-[ext_resource type="PackedScene" uid="uid://bsx8sc1ee8x2u" path="res://Enemies/enemy_stinky_goblin.tscn" id="10_5i8qa"]
-[ext_resource type="PackedScene" uid="uid://bewo8ycegubfc" path="res://Enemies/enemy_baby_slime.tscn" id="11_a2ugn"]
-[ext_resource type="PackedScene" uid="uid://biyf16040syk5" path="res://Enemies/enemy_black.tscn" id="12_pu42w"]
-[ext_resource type="PackedScene" uid="uid://bwr5bnofh2jqc" path="res://Enemies/enemy_blue.tscn" id="13_bu7sn"]
+[ext_resource type="PackedScene" uid="uid://bsx8sc1ee8x2u" path="res://Enemies/Slimes/4_enemy_gelatinous_cube.tscn" id="10_5i8qa"]
+[ext_resource type="PackedScene" uid="uid://bewo8ycegubfc" path="res://Enemies/Slimes/1_enemy_baby_slime.tscn" id="11_a2ugn"]
+[ext_resource type="PackedScene" uid="uid://biyf16040syk5" path="res://Enemies/Slimes/2_enemy_sparkly_slime.tscn" id="12_pu42w"]
+[ext_resource type="PackedScene" uid="uid://bwr5bnofh2jqc" path="res://Enemies/Slimes/3_enemy_chubs_slime.tscn" id="13_bu7sn"]
 [ext_resource type="PackedScene" uid="uid://de8y41782xhva" path="res://testtower_1.tscn" id="14_440ls"]
 [ext_resource type="PackedScene" uid="uid://cf4wk1aw6va6n" path="res://testtower_2.tscn" id="15_3muv1"]
 [ext_resource type="AudioStream" uid="uid://bslqy7vxm5415" path="res://SoundStorage/Music/_GRIEF_ Full Song _ GD Music.ogg" id="16_iish3"]
@@ -31,7 +31,7 @@ point_count = 12
 
 [sub_resource type="Resource" id="Resource_xxu1y"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("10_5i8qa")
+enemy_scene = ExtResource("11_a2ugn")
 count = 10
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
@@ -42,14 +42,14 @@ metadata/_custom_type_script = "uid://dtrcr6rjwutla"
 
 [sub_resource type="Resource" id="Resource_11rds"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("10_5i8qa")
-count = 10
+enemy_scene = ExtResource("11_a2ugn")
+count = 15
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_xx4v1"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("11_a2ugn")
-count = 10
+enemy_scene = ExtResource("12_pu42w")
+count = 5
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_rcd83"]
@@ -486,7 +486,8 @@ curve = SubResource("Curve2D_h38f8")
 
 [node name="MainTower" parent="." unique_id=235311839 instance=ExtResource("5_vc0c1")]
 position = Vector2(992, 540)
-damage = 3
+predicts_movement = true
+damage = 2
 
 [node name="maintowerhealth" parent="MainTower" index="2" unique_id=758356106]
 tower_health = 100.0
