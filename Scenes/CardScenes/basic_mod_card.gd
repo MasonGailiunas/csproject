@@ -15,12 +15,11 @@ func _process(delta: float) -> void:
 	super._process(delta)
 
 func can_play() -> bool:
-	var placement_manager_ref = get_parent().get_parent().get_placement_manager()
-	if placement_manager_ref.current_preview.is_valid_spot():
+	if get_card_manager().get_placement_manager().current_preview.is_valid_spot():
 		return super.can_play()
 	return false
 	
 func play_card():
-	var placement_manager_ref = get_parent().get_parent().get_placement_manager()
+	var placement_manager_ref = get_card_manager().get_placement_manager()
 	placement_manager_ref.current_preview.apply_mod()
 	super.play_card()

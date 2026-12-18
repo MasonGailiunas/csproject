@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 
 func can_play() -> bool:
-	get_parent().get_parent().get_placement_manager().current_preview.mult = mult
+	get_card_manager().get_placement_manager().current_preview.mult = mult
 	return super.can_play()
 
 func play_card():

@@ -10,6 +10,6 @@ func _process(delta: float) -> void:
 	super._process(delta)
 
 func play_card():
-	get_parent().get_parent().get_main_tower().defend += block
-	print("played defend: " + str(get_parent().get_parent().get_main_tower().defend) + " defend now")
+	get_card_manager().get_main_tower().defend += block
+	print("played defend: " + str(get_card_manager().get_main_tower().defend) + " defend now")
 	super.play_card()

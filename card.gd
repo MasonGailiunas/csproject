@@ -18,7 +18,7 @@ var interactable
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("cards")
-	get_parent().get_parent().connect_card_signals(self)
+	get_card_manager().connect_card_signals(self)
 
 func _process(delta: float) -> void:
 	display_status_effects(status_effects)
@@ -65,13 +65,12 @@ func set_interactibility(set_type: int):
 		interactable = true
 
 func can_play() -> bool:
-	var card_manager_ref = get_parent().get_parent()
-	if card_manager_ref.get_main_tower().energy < cost:
+	if get_card_manager().get_main_tower().energy < cost:
 		return false
 	return true
 
 func play_card():
-	var card_manager_ref = get_parent().get_parent()
+	var card_manager_ref = get_card_manager()
 	card_manager_ref.get_card_return_box().hide()
 	card_manager_ref.get_hand().discard_card(self)
 	if draw_add > 0:
@@ -80,3 +79,6 @@ func play_card():
 	card_manager_ref.get_hand().update_hand_position()
 	card_manager_ref.get_main_tower().energy -= cost
 	print(card_manager_ref.get_main_tower().energy)
+
+func get_card_manager():
+	return get_parent()

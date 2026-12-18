@@ -10,7 +10,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 
 func can_play():
-	var placement_manager_ref = get_parent().get_parent().get_placement_manager()
+	var placement_manager_ref = get_card_manager().get_placement_manager()
 	placement_manager_ref.current_preview.damage = damage
 	placement_manager_ref.current_preview.status_effects[0] = status_effects[0]
 	if placement_manager_ref.current_preview.is_valid_spot():
