@@ -1,10 +1,24 @@
 [gd_scene format=3 uid="uid://cm0r05dmmfbm4"]
 
 [ext_resource type="Script" uid="uid://dod6d5ghklqkb" path="res://menu_manager.gd" id="1_t3ngx"]
+[ext_resource type="Texture2D" uid="uid://cbsoghgd4oevn" path="res://images/CardLayers/CardBoarders/CommonCardBoarder.png" id="2_t3ngx"]
 
 [node name="MenuManager" type="Node2D" unique_id=259528105]
 script = ExtResource("1_t3ngx")
 
-[node name="TrueDeckPopupMenu" type="PopupMenu" parent="." unique_id=277056325]
+[node name="TrueDeckPopupPanel" type="PopupPanel" parent="." unique_id=1802246663]
 oversampling_override = 1.0
-size = Vector2i(40, 40)
+size = Vector2i(1800, 1000)
+
+[node name="ItemList" type="ItemList" parent="TrueDeckPopupPanel" unique_id=1696546176]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 1796.0
+offset_bottom = 996.0
+allow_reselect = true
+item_count = 2
+max_columns = 10
+item_0/text = "thing"
+item_0/icon = ExtResource("2_t3ngx")
+item_1/text = "thingy"
+item_1/icon = ExtResource("2_t3ngx")

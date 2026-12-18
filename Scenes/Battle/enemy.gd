@@ -17,9 +17,12 @@ func _process(delta: float) -> void:
 	pass
 
 func takedamage(damage: float) -> void:
-	health -= damage
-	
+	health = maxf(health - damage, 0.0)
 	health_changed.emit(health)
+
+	if health <= 0.0:
+		queue_free()
+
 	
 	if health <= 0:
 		get_parent().queue_free()
