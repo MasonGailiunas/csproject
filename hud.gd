@@ -27,7 +27,7 @@ func _sync_energy() -> void:
 		return
 
 	if tower != null and "energy" in tower:
-		var formatted_text: String = "Energy: %s" % str(tower.energy)
+		var formatted_text: String = "Energy: %s" % str($"../MainTower/maintowerhealth".energy)
 		if energy_label.text != formatted_text:
 			energy_label.text = formatted_text
 	else:
