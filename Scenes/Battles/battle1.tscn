@@ -60,38 +60,44 @@ metadata/_custom_type_script = "uid://dtrcr6rjwutla"
 
 [sub_resource type="Resource" id="Resource_84h6i"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("10_5i8qa")
-count = 10
+enemy_scene = ExtResource("11_a2ugn")
+count = 20
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_move0"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("11_a2ugn")
-count = 20
+enemy_scene = ExtResource("12_pu42w")
+count = 15
+metadata/_custom_type_script = "uid://co45a6r3ouhmk"
+
+[sub_resource type="Resource" id="Resource_h38f8"]
+script = ExtResource("9_ixcej")
+enemy_scene = ExtResource("13_bu7sn")
+count = 5
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_kuv1p"]
 script = ExtResource("8_lm0xg")
 wave_name = "Wave 3"
-enemy_compositions = Array[ExtResource("9_ixcej")]([SubResource("Resource_84h6i"), SubResource("Resource_move0")])
+enemy_compositions = Array[ExtResource("9_ixcej")]([SubResource("Resource_84h6i"), SubResource("Resource_move0"), SubResource("Resource_h38f8")])
 metadata/_custom_type_script = "uid://dtrcr6rjwutla"
 
 [sub_resource type="Resource" id="Resource_i44lj"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("10_5i8qa")
-count = 5
+enemy_scene = ExtResource("11_a2ugn")
+count = 15
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_pcxeh"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("11_a2ugn")
-count = 5
+enemy_scene = ExtResource("12_pu42w")
+count = 15
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_82moc"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("12_pu42w")
-count = 5
+enemy_scene = ExtResource("13_bu7sn")
+count = 10
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_fboss"]
@@ -102,25 +108,25 @@ metadata/_custom_type_script = "uid://dtrcr6rjwutla"
 
 [sub_resource type="Resource" id="Resource_sghwu"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("10_5i8qa")
-count = 10
+enemy_scene = ExtResource("11_a2ugn")
+count = 25
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_4kill"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("11_a2ugn")
-count = 10
+enemy_scene = ExtResource("12_pu42w")
+count = 20
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_xotwp"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("12_pu42w")
-count = 3
+enemy_scene = ExtResource("13_bu7sn")
+count = 10
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 
 [sub_resource type="Resource" id="Resource_1oklu"]
 script = ExtResource("9_ixcej")
-enemy_scene = ExtResource("13_bu7sn")
+enemy_scene = ExtResource("10_5i8qa")
 count = 1
 metadata/_custom_type_script = "uid://co45a6r3ouhmk"
 

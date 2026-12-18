@@ -33,20 +33,20 @@ func _physics_process(delta: float) -> void:
 		if result.is_empty():
 			break
 
+		var collider: Node = result.collider
 		exclude.append(result.rid)
-		_hit_rids.append(result.rid)
 
-		if _hit(result.collider):
-			global_position = result.position
-			queue_free()
-			return
+		if collider.is_in_group("enemies"):
+			_hit_rids.append(result.rid)
+			if _hit(collider):
+				global_position = result.position
+				queue_free()
+				return
 
 	global_position = to
 
 # Returns true if the bullet should be destroyed
 func _hit(body: Node) -> bool:
-	if not body.is_in_group("enemies"):
-		return false
 	if body.has_method("takedamage"):
 		body.takedamage(damage)
 	if piercing > 0:

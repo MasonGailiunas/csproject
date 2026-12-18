@@ -5,6 +5,11 @@ extends structure
 @export var range_area: Area2D
 @export var shoot_timer: Timer
 @export var predicts_movement: bool = false
+@export var use_hitscan: bool = false
+@export var hitscan_max_distance: float = 4000.0
+@export_flags_2d_physics var hitscan_collision_mask: int = 1
+@export var hitscan_collide_with_areas: bool = false
+@export var hitscan_piercing: int = 0
 
 var current_target: Node2D = null
 var last_target_position: Vector2 = Vector2.ZERO
@@ -97,8 +102,60 @@ func try_shoot() -> void:
 		shoot_projectile()
 		shoot_timer.start()
 
+func _spawn_tracer(from: Vector2, to: Vector2) -> void:
+	var line := Line2D.new()
+	line.points = PackedVector2Array([from, to])
+	line.width = 3.0
+	line.default_color = Color(1.0, 0.95, 0.6, 1.0)
+	line.top_level = true
+	get_parent().add_child(line)
+
+	var tween := line.create_tween()
+	tween.tween_property(line, "modulate:a", 0.0, 0.12)
+	tween.tween_callback(line.queue_free)
+
+func _fire_hitscan(from: Vector2, dir: Vector2) -> void:
+	var norm_dir := dir.normalized()
+	if norm_dir == Vector2.ZERO:
+		return
+
+	var to := from + norm_dir * hitscan_max_distance
+	var space := get_world_2d().direct_space_state
+	var exclude: Array[RID] = []
+	var remaining_pierce := hitscan_piercing
+	var current_from := from
+	var hit_point := to
+
+	while true:
+		var query := PhysicsRayQueryParameters2D.create(current_from, to, hitscan_collision_mask, exclude)
+		query.collide_with_areas = hitscan_collide_with_areas
+		query.hit_from_inside = true
+		var result := space.intersect_ray(query)
+		if result.is_empty():
+			break
+
+		hit_point = result.position
+		exclude.append(result.rid)
+		var collider: Node = result.collider
+
+		if collider.is_in_group("enemies"):
+			if collider.has_method("takedamage"):
+				collider.takedamage(damage)
+			if remaining_pierce > 0:
+				remaining_pierce -= 1
+				current_from = result.position + norm_dir * 2.0
+				continue
+		break
+
+	_spawn_tracer(from, hit_point)
+
 func shoot_projectile() -> void:
 	if not _is_target_in_range():
+		return
+
+	if use_hitscan:
+		var aim_dir := (current_target.global_position - self.global_position).normalized()
+		_fire_hitscan(self.global_position, aim_dir)
 		return
 		
 	var bullet = projectile_scene.instantiate() as Area2D
